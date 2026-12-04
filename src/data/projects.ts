@@ -648,6 +648,7 @@ export const projects: Project[] = [
     languages: ["C"],
     github: "https://github.com/walid-mehelba/The_Maze",
     sourceStatus: 'public',
+    video: "tJU38sGLad0",
     highlights: [
       "Low-level graphics engine built in C using SDL2",
       "Complex collision detection and player movement physics",
