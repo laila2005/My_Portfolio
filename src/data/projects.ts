@@ -641,8 +641,9 @@ export const projects: Project[] = [
   {
     slug: 'maze-game',
     title: "3D Raycasting Maze Game",
-    description: "Low-level graphics engine built in C using SDL2. Features complex collision detection, player movement physics, enemy AI, and dynamic maze texture rendering.",
-    tagline: "A low-level 3D graphics engine written in C with SDL2.",
+    description: "Low-level graphics engine built in C using SDL2. Features complex collision detection, player movement physics, enemy AI, and dynamic maze texture rendering. Built with my teammate Walid Mehelba as a project for ALX Africa.",
+    tagline: "A low-level 3D graphics engine written in C with SDL2, built with a teammate at ALX Africa.",
+    role: "Co-developer with Walid Mehelba, ALX Africa project",
     image: "/MazeGame.webp",
     tech: ["C", "SDL2", "Raycasting", "Algorithms", "Memory Management"],
     languages: ["C"],
@@ -653,12 +654,10 @@ export const projects: Project[] = [
       "Low-level graphics engine built in C using SDL2",
       "Complex collision detection and player movement physics",
       "Enemy AI and dynamic maze texture rendering",
+      "Built as a team project with Walid Mehelba for ALX Africa",
     ],
-    gallery: [
-      { src: "/MazeGame.webp", alt: "3D raycasting maze game cover image" },
-      // TODO(laila): add screenshots here. Shape:
-      // { src: "/maze-textures.webp", alt: "Textured walls rendered by the raycaster", caption: "Optional one-line caption" },
-    ],
+    // The demo video above already shows the running game, so there is no
+    // separate gallery: a lone cover image only repeated the video's first frame.
     sections: [
       {
         heading: "What it is",
@@ -667,6 +666,10 @@ export const projects: Project[] = [
       {
         heading: "What the engine handles",
         body: "Complex collision detection, player movement physics, enemy AI, and dynamic maze texture rendering.",
+      },
+      {
+        heading: "The team",
+        body: "I built this with my teammate Walid Mehelba as a project for ALX Africa.",
       },
     ],
     featured: false
