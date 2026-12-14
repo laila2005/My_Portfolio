@@ -449,8 +449,8 @@ export const projects: Project[] = [
     image: "/petpulse-01-hero.webp",
     tech: ["React.js", "Node.js", "Express", "Supabase", "Leaflet"],
     languages: ["JavaScript"],
-    sourceStatus: 'private',
-    privateNote: "Source is private while I clean it up for release — the live site is the best evidence.",
+    github: "https://github.com/laila2005/PetPulse",
+    sourceStatus: 'public',
     // The previous deployment (petpluse-pi) now 404s; this is the live one.
     live: "https://www.petpluse.com/",
     highlights: [
