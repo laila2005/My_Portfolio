@@ -387,8 +387,8 @@ export const projects: Project[] = [
   {
     slug: 'inqaz',
     title: "Inqaz-app – Egypt Emergency AI Response System",
-    description: "An end-to-end highway emergency response platform: computer vision detects accidents and disasters from live mobile camera footage, and the system then performs triage automatically and dispatches emergency services in real time with precise GPS coordination. A Flutter mobile edge client, a FastAPI Python backend, a dual ResNet-34 detection stack, and a React command centre dashboard.",
-    tagline: "Detect a severe highway accident from a live camera feed and dispatch emergency services with exact GPS coordinates, before anyone picks up the phone.",
+    description: "An end-to-end highway emergency response platform: computer vision detects accidents and disasters from camera footage, scores severity and plans an emergency response. It is a prototype: dispatch is simulated, nothing contacts a real service. A Flutter mobile edge client, a FastAPI Python backend, a dual ResNet-34 detection stack, and a React command centre dashboard.",
+    tagline: "A prototype that detects a severe highway accident from camera footage, scores its severity and plans a response. Dispatch is simulated.",
     role: "Architected the end-to-end platform — mobile edge client, backend, detection models, and command centre",
     image: "/inqaz-cover.webp",
     tech: ["Flutter", "FastAPI", "Python", "ResNet-34", "timm", "OpenCV", "WebSockets", "React.js", "Computer Vision"],
@@ -398,13 +398,13 @@ export const projects: Project[] = [
     status: "In development",
     highlights: [
       "End-to-end architecture: Flutter mobile edge client, FastAPI Python backend, real-time React command centre dashboard",
-      "Detects highway collisions, structural collapses, and severe pedestrian injuries from live mobile camera feeds",
+      "Classifies highway collisions, disasters and injury posture from camera images",
       "Two ResNet-34 models: InqazSceneNet classifies scenes, InqazPoseNet reads injury severity from posture",
-      "92.4% validation accuracy for InqazSceneNet and 88.2% validation accuracy for InqazPoseNet — validation splits, not held-out test sets",
+      "Validation accuracy of about 92% (scene) and 88% (posture) is reported in my own docs and commit messages; the evaluation output is not committed, so treat the figures as unverified",
       "Test-time augmentation averages the softmax scores of five augmented views of each incoming image",
       "Deterministic severity mapping blends scene classification with OpenCV motion heuristics into SEVERE, MEDIUM, and MILD tiers",
       "Incidents stream over WebSockets to a telemetry grid and an interactive map, with markers colour-coded by tier",
-      "Past a critical severity threshold, GPS dispatch routing to the Ministry of Interior (122) and Ambulance services (123) is coordinated without manual review",
+      "Dispatch is a simulation: past a severity threshold the system logs and stores a response plan and contacts no real service. The mobile TFLite models and BLE mesh are placeholders and simulations in this repo",
     ],
     gallery: [
       { src: "/inqaz-cover.webp", alt: "Inqaz-app cover image" },
@@ -414,15 +414,15 @@ export const projects: Project[] = [
     sections: [
       {
         heading: "The challenge",
-        body: "Emergency response times are delayed by manual reporting. Somebody has to notice the crash, decide to call, describe the situation, and communicate where it happened — four steps before help starts moving. Inqaz removes that chain entirely: analyse live dashcam or bystander camera feeds, detect severe accidents instantly, and dispatch with exact GPS coordinates before a human picks up the phone. This is the original project and the one still under active development; a deliberately scoped-down crash-versus-normal classifier, built separately as coursework along the way, is documented elsewhere in this portfolio.",
+        body: "Emergency response times are delayed by manual reporting. Somebody has to notice the crash, decide to call, describe the situation, and communicate where it happened — four steps before help starts moving. Inqaz explores removing that chain: analyse camera footage, detect severe accidents, and plan a dispatch. Today that last step is a simulation, not a connection to emergency services. This is the original project and the one still under active development; a deliberately scoped-down crash-versus-normal classifier, built separately as coursework along the way, is documented elsewhere in this portfolio.",
       },
       {
         heading: "End-to-end architecture",
-        body: "I architected the whole path rather than a model in isolation: a Flutter mobile application acting as the edge client that captures the feed, a FastAPI Python backend running detection and triage, and a React command centre dashboard that shows incidents to a dispatcher in real time.",
+        body: "I architected the whole path rather than a model in isolation: a Flutter mobile application acting as the edge client that captures the feed, a FastAPI Python backend running detection and triage, and a React command centre dashboard that shows incidents to a dispatcher. The on-device models are placeholder files and the BLE mesh relay is simulated.",
       },
       {
         heading: "The detection models",
-        body: "The core AI is a dual-model system — two custom models built on the ResNet-34 architecture via the timm library, each fine-tuned for a different emergency classification job. InqazSceneNet handles Driver Mode: fine-tuned on the AIDER dataset to classify environmental disasters and highway collisions, it reaches 92.4% validation accuracy. InqazPoseNet handles Bystander Mode: a ResNet-34 backbone plus a custom PoseMLP keypoint classifier that analyses human silhouettes to judge injury severity from posture — whether a person is lying down or upright — reaching 88.2% validation accuracy. Both figures are accuracy on a validation split of a curated dataset, which is a weaker guarantee than held-out test performance on imbalanced real-world footage; the comparable test-set numbers are the thing to measure and publish next.",
+        body: "The core AI is a dual-model system — two custom models built on the ResNet-34 architecture via the timm library, each fine-tuned for a different emergency classification job. InqazSceneNet handles Driver Mode: fine-tuned on the AIDER dataset to classify environmental disasters and highway collisions, it reports about 92% validation accuracy. InqazPoseNet handles Bystander Mode: a ResNet-34 backbone plus a custom PoseMLP keypoint classifier that analyses human silhouettes to judge injury severity from posture — whether a person is lying down or upright — reporting about 88% validation accuracy. The posture model was trained on synthetic keypoints for part of its pipeline. Both figures come from my own notes, are on a validation split of a curated dataset, and the evaluation output is not committed to the repo, so they are unverified. Held-out test numbers are the next thing to measure and publish.",
       },
       {
         heading: "Test-time augmentation",
@@ -434,7 +434,7 @@ export const projects: Project[] = [
       },
       {
         heading: "Triage and GPS dispatch",
-        body: "The engine ingests live camera feeds, performs real-time triage, and calculates a severity score from the scene classification and the motion heuristics together. When that score breaches a critical threshold, the system bypasses manual review and coordinates GPS dispatch routing to the Ministry of Interior (122) and Ambulance services (123).",
+        body: "The engine takes camera images, calculates a severity score from the scene classification and the motion heuristics together, and when the score passes a threshold builds a dispatch plan, including a nearest-hospital pick from four hard-coded hospitals. Dispatch runs in simulation mode: it prints, logs and stores the plan and contacts no real service, and the speed-drop term in the motion score is a mocked stand-in.",
       },
     ],
     featured: false
@@ -507,7 +507,7 @@ export const projects: Project[] = [
   {
     slug: 'crash-detection',
     title: "Crash Detection and Classification Model",
-    description: "A deep learning pipeline for automated emergency triage. I trained both a custom CNN and a MobileNetV2 on a balanced dataset of 3,000 real-world traffic scenes to classify \"Crash\" against \"Normal\", integrated Grad-CAM to pinpoint vehicular structural damage, and deployed the inference pipeline as a Streamlit dashboard that simulates live dispatch protocols.",
+    description: "A deep learning pipeline for automated emergency triage. I trained both a custom CNN and a MobileNetV2 on a balanced dataset of 3,000 real-world traffic scenes to classify \"Crash\" against \"Normal\", integrated Grad-CAM to pinpoint vehicular structural damage, and built a Streamlit dashboard around the model. The dashboard's dispatch screen is display-only: there is no GPS or dispatch code.",
     tagline: "A deep learning pipeline for automated emergency triage, with Grad-CAM explainability and a Streamlit deployment.",
     role: "Model training, explainability integration, and full-stack web deployment",
     image: "/crash-detection-cover-v2.webp",
@@ -518,10 +518,10 @@ export const projects: Project[] = [
     highlights: [
       "Custom CNN trained from scratch as a baseline, then MobileNetV2 fine-tuned with transfer learning",
       "Balanced dataset of 3,000 real-world traffic scenes, classified \"Crash\" against \"Normal\"",
-      "68% F1-score on an entirely unseen hold-out test set — inflated by a frame-level split, and published as a baseline rather than a ceiling",
+      "On a 452-image test set (single run, threshold 0.5), MobileNetV2 reaches 0.68 accuracy and macro-F1 against 0.63 for the scratch CNN. The frame-level split likely inflates both, so read them as a baseline, not a ceiling",
       "Grad-CAM heatmaps show where the network detected structural damage, so a life-critical prediction can be reviewed rather than taken on trust",
       "Data pipeline with automated ingestion, 224×224 resizing, rotation, flip and zoom augmentation, and normalisation into the -1 to 1 range MobileNetV2 expects",
-      "Streamlit command-centre deployment taking live camera feeds or uploaded scene evidence, showing confidence metrics and the Grad-CAM output",
+      "Streamlit app taking one uploaded image or one camera snapshot at a time, showing confidence metrics and the Grad-CAM output. The "analysing" steps are timed delays, not extra processing",
     ],
     gallery: [
       { src: "/crash-detection-cover-v2.webp", alt: "Crash detection model cover image" },
@@ -548,15 +548,15 @@ export const projects: Project[] = [
       },
       {
         heading: "Results",
-        body: "The fine-tuned MobileNetV2 achieved a 68% F1-score on an entirely unseen hold-out test set, read with the frame-level split above attached to it: the figure is somewhat inflated against a strict incident-level split, and an incident-level rerun is the first correction I would make. F1 rather than accuracy is the honest metric here: real-world traffic data is heavily imbalanced, so a high global accuracy could flatter a model that defaults to predicting \"no crash\". F1 evaluates the thing that actually matters, which is whether the model catches the crash events that require an ambulance.",
+        body: "On the 452-image test set, from one training run with no cross-validation, the fine-tuned MobileNetV2 reached 0.68 accuracy and 0.68 macro-F1 (crash class: precision 0.68, recall 0.69), against 0.63 accuracy for the scratch CNN. Read with the frame-level split above attached to it: the figure is somewhat inflated against a strict incident-level split, and an incident-level rerun is the first correction I would make. F1 rather than accuracy is the honest metric here: real-world traffic data is heavily imbalanced, so a high global accuracy could flatter a model that defaults to predicting \"no crash\". F1 evaluates the thing that actually matters, which is whether the model catches the crash events that require an ambulance.",
       },
       {
         heading: "Deployment",
-        body: "The inference engine is deployed as a Streamlit web app with a dark-mode command-centre UI, carrying live telemetry and interactive analysis. It accepts live camera feeds or uploaded scene evidence, executes the analysis in real time, and displays both the confidence metrics and the Grad-CAM output alongside the input. Once the visual damage assessment is done, the dashboard simulates the dispatch protocol that assessment would trigger — the alert to the Ministry of Interior (122) and Ambulance services (123).",
+        body: "The inference engine is a Streamlit app with a dark-mode command-centre UI. It takes one uploaded image or one camera snapshot at a time and shows the confidence metrics and the Grad-CAM output alongside the input. After the assessment, the dashboard shows an on-screen dispatch panel (alert to 122 and 123) as a visual illustration only: the repo has no GPS or dispatch code, and the progress steps are timed delays. The public demo link sits behind a Streamlit sign-in, so I have not verified that visitors can open it.",
       },
       {
         heading: "Why this project exists",
-        body: "Inqaz came first, and it is the more ambitious system: live mobile feeds, two detection models, severity scoring, GPS dispatch. It was too complex to land in one go, so I cut the same problem down to the one question I could answer end to end — is this scene a crash or not — on a balanced 3,000-scene dataset with a held-out test set to check the answer against. That narrower scope is what made this version shippable and measurable: a single classification target, one metric that means something, and a deployment someone else could open and try. I submitted it as university coursework and it was marked highly. What came out of training and evaluating it fed back into Inqaz, which I am still developing. The two projects address the same problem at different scopes — Inqaz's own detection stack is the dual ResNet-34 system, InqazSceneNet and InqazPoseNet, described on its own page.",
+        body: "Inqaz came first, and it is the more ambitious system: camera footage, two detection models, severity scoring, and a simulated dispatch plan. It was too complex to land in one go, so I cut the same problem down to the one question I could answer end to end — is this scene a crash or not — on a balanced 3,000-scene dataset with a held-out test set to check the answer against. That narrower scope is what made this version shippable and measurable: a single classification target, one metric that means something, and a deployment someone else could open and try. I submitted it as university coursework and it was marked highly. What came out of training and evaluating it fed back into Inqaz, which I am still developing. The two projects address the same problem at different scopes — Inqaz's own detection stack is the dual ResNet-34 system, InqazSceneNet and InqazPoseNet, described on its own page.",
       },
     ],
     featured: false
