@@ -443,19 +443,19 @@ export const projects: Project[] = [
   {
     slug: 'petpluse',
     title: "PetPluse",
-    description: "A multi-sided pet-care marketplace for the Egyptian market spanning six service verticals — vet consultations, training, adoption, mating matches, subscription boxes, and pet hosting. Includes Leaflet-based location search, an AI chatbot, and a fully Arabic-localized admin dashboard, alongside business modeling with MRR projections and a pitch deck.",
+    description: "A multi-sided pet-care marketplace for the Egyptian market spanning six service verticals — vet consultations, training, adoption, mating matches, subscription boxes, and pet hosting. Includes Leaflet-based location search, an AI chatbot (VetAI), and an admin dashboard with some Arabic text, alongside business modeling with MRR projections and a pitch deck.",
     tagline: "A location-aware marketplace for finding nearby, verified veterinarians and trainers.",
     // A screenshot of the running product makes a better card than a logo.
     image: "/petpulse-01-hero.webp",
-    tech: ["React.js", "Node.js", "Supabase", "Serverless Node.js", "Leaflet"],
-    languages: ["TypeScript"],
-    github: "https://github.com/laila2005/Mewoo",
-    sourceStatus: 'public',
+    tech: ["React.js", "Node.js", "Express", "Supabase", "Leaflet"],
+    languages: ["JavaScript"],
+    sourceStatus: 'private',
+    privateNote: "Source is private while I clean it up for release — the live site is the best evidence.",
     // The previous deployment (petpluse-pi) now 404s; this is the live one.
     live: "https://www.petpluse.com/",
     highlights: [
       "Unified digital ecosystem covering every stage of pet ownership",
-      "Booking, adoption, hosting, training, and community in one marketplace",
+      "Booking, adoption, hosting, training, and community flows in one marketplace (payments are mocked, not live)",
       "Nearest-first vendor sorting from client-side Haversine distance",
     ],
     gallery: [
@@ -477,7 +477,7 @@ export const projects: Project[] = [
       {
         src: "/petpulse-04-features.webp",
         alt: "PetPluse trust section: cards for Verified Pros, Easy Booking, Safe Adoption, and Active Community, next to a checklist covering direct communication, insured bookings, and digital health records.",
-        caption: "Vendor verification and insured bookings are the trust layer the relational schema enforces.",
+        caption: "The trust section of the landing page: verified professionals, booking, safe adoption and community.",
       },
     ],
     sections: [
@@ -487,15 +487,19 @@ export const projects: Project[] = [
       },
       {
         heading: "Backend, data integrity, and the frontend",
-        body: "PetPluse is a comprehensive full-stack ecosystem built on Serverless Node.js and Supabase. The choice of Supabase is deliberate: bookings, user roles, and vendor profiles all need strict data integrity, and that is what a constrained relational schema gives you. The frontend is a highly responsive React.js single-page application.",
+        body: "PetPluse is a comprehensive full-stack ecosystem built on Node.js (Express) and Supabase. The choice of Supabase is deliberate: bookings, user roles, and vendor profiles all need strict data integrity, and that is what a constrained relational schema gives you. The frontend is a highly responsive React.js single-page application.",
       },
       {
         heading: "The geo-centered architecture",
         body: "The defining technical feature is the geo-centered architecture. I integrated Leaflet maps for visual location tracking and engineered a nearest-first sorting algorithm using client-side Haversine distance calculations. That lets the platform instantly calculate the exact spherical distance between the user's coordinates and hundreds of vendors, rendering the closest available services in real time without overwhelming the backend server.",
       },
       {
+        heading: "What it cannot do yet",
+        body: "Payments are mocked: the Paymob checkout returns a placeholder token and the subscription-box checkout is switched off, so nothing here takes real money. The Arabic localisation is partial, and the app still connects to the database with an owner-level role instead of the least-privilege one I created. This describes the code as it is, not a launch.",
+      },
+      {
         heading: "Read this one in the browser instead",
-        body: "This is the project with both a public repository and a live deployment, so the demo above is better evidence than anything written here. The gallery is captured from that deployment.",
+        body: "The live deployment is the best evidence for this project, and the gallery is captured from it.",
       },
     ],
     featured: false
@@ -564,13 +568,14 @@ export const projects: Project[] = [
     tagline: "A full-stack culinary platform, from UI/UX through to the database.",
     image: "/dishcraft.webp",
     tech: ["React.js", "Node.js", "MongoDB", "Express", "JWT"],
-    languages: ["TypeScript", "Node.js"],
+    languages: ["JavaScript"],
     github: "https://github.com/laila2005/DishCraft/tree/combined-branch",
     sourceStatus: 'public',
     highlights: [
-      "Full-stack culinary platform with comprehensive UI/UX design",
-      "Secure JWT user authentication",
-      "Seamless database integration using Node.js",
+      "Full-stack culinary platform: React front end, Node/Express API, MongoDB",
+      "JWT sign-in with bcrypt-hashed passwords and separate chef accounts",
+      "Rule-based recipe suggestions (not machine learning)",
+      "Team project with Yusuf Abu Egila and Madonna Medhat",
     ],
     gallery: [
       { src: "/dishcraft.webp", alt: "DishCraft cover image" },
@@ -588,7 +593,11 @@ export const projects: Project[] = [
       },
       {
         heading: "Data layer",
-        body: "Database integration runs through Node.js.",
+        body: "Recipes, users and chefs are stored in MongoDB through Mongoose behind an Express API; recipe data is seeded by scripts and enriched from the Spoonacular API.",
+      },
+      {
+        heading: "What it cannot do yet",
+        body: "Recipe suggestions come from a fixed rule set, not a trained model. There are no automated tests, no diet or allergy filtering, and no deployment pipeline. It was built as a university team project and has not been updated since July 2025.",
       },
     ],
     featured: false
@@ -596,18 +605,19 @@ export const projects: Project[] = [
   {
     slug: 'techroad',
     title: "TechRoad",
-    description: "AI-powered career guidance mapping platform. Leading backend development as a Team Leader, architecting the Flask API, load balancing, and MongoDB schemas.",
-    tagline: "An AI-powered career guidance mapping platform, still in progress.",
+    description: "A career-guidance platform that is still early: a landing page, sign-up and login screens, MongoDB schemas for tracks, skills and resources, and a Flask authentication module. The AI coach and roadmap generator are planned, not built. Team project; I led the backend.",
+    tagline: "A career-guidance platform in early development: the data model and sign-in are done, the AI features are planned.",
     role: "Team Leader — backend development",
     image: "/techroad-logo.svg",
-    tech: ["Flask", "Python", "MongoDB", "Docker", "System Design"],
+    tech: ["Flask", "Python", "Node.js", "MongoDB"],
     languages: ["Python"],
     github: "https://github.com/laila2005/Tech-Road",
     sourceStatus: 'public',
     highlights: [
-      "AI-powered career guidance mapping platform",
-      "Leading backend development as Team Leader",
-      "Architecting the Flask API, load balancing, and MongoDB schemas",
+      "MongoDB schemas for users, career tracks, skills, resources and achievements",
+      "Flask authentication module with JWT and bcrypt",
+      "Landing, sign-up and login pages",
+      "Team of two contributors; I led the backend",
     ],
     gallery: [
       { src: "/techroad-logo.svg", alt: "TechRoad logo" },
@@ -617,17 +627,15 @@ export const projects: Project[] = [
     sections: [
       {
         heading: "What it is",
-        body: "TechRoad is an AI-powered career guidance mapping platform.",
+        body: "TechRoad is meant to map out a learning path for people entering tech. Today it has the data model, an authentication module and the front-end pages; the AI coach and roadmap generator are planned.",
       },
       {
         heading: "My part in it",
-        body: "I lead backend development as Team Leader, architecting the Flask API, load balancing, and MongoDB schemas.",
+        body: "I led the backend: the MongoDB schemas and the Flask authentication module.",
       },
       {
         heading: "Still in progress",
-        body: "This one is labelled in progress on purpose, which means the honest version of this section is a status report rather than a result: [[add what is built today, what ships next, and the team size]].",
-        // TODO(laila): keep this current, or delete the section once TechRoad is
-        // no longer marked "In Progress".
+        body: "Built: MongoDB schemas, a Flask auth module, and the landing, sign-up and login pages. Not built: the AI career coach, career discovery, roadmap generator and skill tracker are empty placeholders, the front end is not yet connected to the backend, and there are no tests. The last commit was in September 2025.",
       },
     ],
     featured: false,
@@ -636,7 +644,7 @@ export const projects: Project[] = [
   {
     slug: 'maze-game',
     title: "3D Raycasting Maze Game",
-    description: "Low-level graphics engine built in C using SDL2. Features complex collision detection, player movement physics, enemy AI, and dynamic maze texture rendering. Built with my teammate Walid Mehelba as a project for ALX Africa.",
+    description: "Low-level graphics engine built in C using SDL2. Features a raycasting renderer with textured walls, WASD movement, grid-based collision, and stationary enemies. Built with my teammate Walid Mehelba as a project for ALX Africa.",
     tagline: "A low-level 3D graphics engine written in C with SDL2, built with a teammate at ALX Africa.",
     role: "Co-developer with Walid Mehelba, ALX Africa project",
     image: "/MazeGame.webp",
@@ -647,8 +655,9 @@ export const projects: Project[] = [
     video: "tJU38sGLad0",
     highlights: [
       "Low-level graphics engine built in C using SDL2",
-      "Complex collision detection and player movement physics",
-      "Enemy AI and dynamic maze texture rendering",
+      "Raycasting renderer with textured walls, sky and floor (about 340 lines in raycasting.c)",
+      "Grid-based wall collision and WASD movement with rotation",
+      "Fixed enemies that damage the player on contact; health bar and game-over",
       "Built as a team project with Walid Mehelba for ALX Africa",
     ],
     // The demo video above already shows the running game, so there is no
@@ -660,7 +669,11 @@ export const projects: Project[] = [
       },
       {
         heading: "What the engine handles",
-        body: "Complex collision detection, player movement physics, enemy AI, and dynamic maze texture rendering.",
+        body: "Raycasting draws the 3D view from a 2D grid map; walls, sky and floor are textured; the player moves and turns with the keyboard and is blocked by walls; enemies stand at fixed points and hurt the player if it gets close.",
+      },
+      {
+        heading: "What it cannot do yet",
+        body: "The map is a fixed 8-by-6 grid rather than a generated maze, enemies do not move or chase, there is no win condition or level progression, and there are no automated tests.",
       },
       {
         heading: "The team",
