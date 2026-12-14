@@ -231,9 +231,10 @@ async def ws_endpoint(ws: WebSocket, ticket: str):
       {
         type: 'ul',
         items: [
-          'Boundary: client send-to-echo, `t_receive_ack - t_send`. Not the server\'s internal handling time — the whole path, including client-side AES-256-GCM encryption, the socket hop, the in-memory dispatch, and arrival plus render on the receiving client.',
+          'Boundary: client send-to-echo, `t_receive_ack - t_send`. Not the server\'s internal handling time — the whole path, including the socket hop, the in-memory dispatch, and arrival plus render on the receiving client.',
           'Percentile: p95 over a sample of 1,000 transmitted messages. Not a best case, and not a mean hiding a long tail.',
           'Load: 100 concurrent WebSocket sessions, all holding ping/pong keep-alive frames, rather than one idle connection with the whole server to itself.',
+          'Caveat: this was my own load test. The test script is not in the public repository, so it cannot be reproduced from there yet; publishing it is the next step.',
           'Result: under 50ms at p95, with the server\'s own routing isolated at roughly 3.8–6.2ms average and a p99 below 12ms.',
         ],
       },
