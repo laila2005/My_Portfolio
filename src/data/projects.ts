@@ -211,14 +211,14 @@ export const projects: Project[] = [
   {
     slug: 'zagel',
     title: "Zagel – Enterprise Real-Time Messaging",
-    description: "A hybrid communications platform: instant multi-device messaging with client-side end-to-end encryption, plus peer-to-peer WebRTC video calls carrying 1080p screen sharing and live connection telemetry. Runs as a web app and as a native Android build from one codebase.",
-    tagline: "Instant multi-device messaging and 1080p peer-to-peer video calls in one platform, encrypted on the client.",
+    description: "A hybrid communications platform: instant multi-device messaging, plus peer-to-peer WebRTC video calls carrying 1080p screen sharing and live connection telemetry. Runs as a web app and as a native Android build from one codebase.",
+    tagline: "Instant multi-device messaging and 1080p peer-to-peer video calls in one platform.",
     role: "Lead Systems & Full-Stack Architect",
     image: "/chat-ui-cover.webp",
     apk: "/zagel-app.apk",
     // Versions are fine to state here: this is a public web app, unlike the
     // LM-MS case study where an exact stack version is recon information.
-    tech: ["Next.js 16", "React 19", "FastAPI", "WebSockets", "WebRTC", "Capacitor 7", "Web Crypto API"],
+    tech: ["Next.js 16", "React 19", "FastAPI", "WebSockets", "WebRTC", "Capacitor 8"],
     languages: ["TypeScript", "Python"],
     github: "https://github.com/laila2005/messaging-system",
     sourceStatus: 'public',
@@ -233,11 +233,10 @@ export const projects: Project[] = [
     caseStudy: "/writing/zagel-websocket-architecture",
     highlights: [
       "One account, many live sessions — messages, read receipts, and reactions echo to every connected device",
-      "Client-side AES-256-GCM encryption with PBKDF2-derived conversation keys, applied before anything leaves the device",
       "Peer-to-peer WebRTC calls with 1080p 30fps screen sharing, swapped in without dropping the call",
       "ICE restart renegotiation so a call survives a WiFi-to-mobile-network handover",
       "Live call telemetry on screen: round-trip time, packet loss, and video bitrate",
-      "Sub-50ms p95 send-to-echo across 1,000 messages under 100 concurrent sessions",
+      "Sub-50ms p95 send-to-echo in a load test of 1,000 messages across 100 concurrent sessions (my own test; the script is not in the repo)",
     ],
     gallery: [
       {
@@ -265,8 +264,8 @@ export const projects: Project[] = [
         body: "Treating a user as one connection is what breaks multi-device chat. The FastAPI backend instead keeps a connection manager that maps each user to a set of live sockets, so one account can hold several sessions at once. A message, a read receipt, or a reaction fans out to every socket in that set, which is what lets you read on your phone and reply from the desktop without either session dropping or falling behind.",
       },
       {
-        heading: "Encrypting on the client, not the server",
-        body: "Direct messages are encrypted in the browser with the Web Crypto API before they touch a WebSocket or a REST endpoint: AES-256-GCM, under a conversation key derived with PBKDF2. The point of doing it client-side is that the server stores and relays ciphertext it cannot read, so the trust question stops being \"do you trust the operator\" — and the chat shows an explicit encrypted indicator so that guarantee is visible rather than a footnote.",
+        heading: "Planned: encrypting on the client, not the server",
+        body: "Status: this is the design for direct messages, and the public repository does not contain this encryption code yet, so treat it as work in progress. The design: messages are encrypted in the browser with the Web Crypto API before they touch a WebSocket or a REST endpoint: AES-256-GCM, under a conversation key derived with PBKDF2. The point of doing it client-side is that the server stores and relays ciphertext it cannot read, so the trust question stops being \"do you trust the operator\" — and the chat shows an explicit encrypted indicator so that guarantee is visible rather than a footnote.",
       },
       {
         heading: "Calls, screen sharing, and surviving the network",
