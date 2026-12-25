@@ -8,6 +8,7 @@ const navItems = [
   { name: 'Home', href: '#home' },
   { name: 'Projects', href: '#projects' },
   { name: 'Experience', href: '#experience' },
+  { name: 'Events', href: '#events' },
   { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
   { name: 'Contact', href: '#contact' },
@@ -88,7 +89,7 @@ const Navigation = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-8 relative items-center">
+          <div className="hidden lg:flex space-x-8 relative items-center">
             {navItems.map((item, i) => (
               <a
                 key={item.name}
@@ -119,7 +120,7 @@ const Navigation = () => {
           </div>
 
           {/* Mobile buttons */}
-          <div className="md:hidden flex items-center gap-2">
+          <div className="lg:hidden flex items-center gap-2">
             <button
               onClick={toggleTheme}
               className="p-2.5 rounded-xl bg-surface-elevated text-heading transition-all duration-300 border border-subtle"
@@ -148,7 +149,7 @@ const Navigation = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="md:hidden absolute top-full left-0 right-0 z-40 bg-white dark:bg-[#13111c] backdrop-blur-2xl border-b border-purple-100 dark:border-purple-500/20 shadow-[0_30px_60px_rgba(0,0,0,0.12)] dark:shadow-[0_30px_60px_rgba(168,85,247,0.15)] rounded-b-[2.5rem] overflow-hidden"
+              className="lg:hidden absolute top-full left-0 right-0 z-40 bg-white dark:bg-[#13111c] backdrop-blur-2xl border-b border-purple-100 dark:border-purple-500/20 shadow-[0_30px_60px_rgba(0,0,0,0.12)] dark:shadow-[0_30px_60px_rgba(168,85,247,0.15)] rounded-b-[2.5rem] overflow-hidden"
             >
               <div className="flex flex-col px-4 py-6 pb-8 space-y-2">
                 {navItems.map((item, i) => (

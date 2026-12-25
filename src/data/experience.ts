@@ -112,6 +112,14 @@ export const certifications: Credential[] = [
   },
   {
     kind: 'certification',
+    title: 'Top 20 Finalist — AI Hackathon, AI Summit 2026',
+    detail:
+      'Selected with team Wanted Fel Kheir as one of the Top 20 teams for the final round of the Arab Open University hackathon, with our game Heroes of Egypt. The certificate recognises qualifying among the Top 25 teams.',
+    period: 'Dec 2026',
+    localProof: '/ai-summit-2026-certificate.webp',
+  },
+  {
+    kind: 'certification',
     title: 'Galactic Problem Solver — NASA Space Apps Challenge',
     detail:
       'Certificate for outstanding participation in the 2026 NASA International Space Apps Challenge (14–15 November 2026), awarded to team AstroSpark for FlameLens, a dashboard that checks cabin atmospheres against NASA microgravity fire experiments.',

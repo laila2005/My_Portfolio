@@ -45,7 +45,7 @@ const stages: Stage[] = [
     stage: 'Taking flight',
     when: 'Nov 2025 – now',
     title: 'Building, and being recognised',
-    body: 'Co-founder of LM Smart Solutions, building LM-MS and LM Reservations. Best Squad at the Banque Misr Data Governance program, Galactic Problem Solver at NASA Space Apps 2026, and 3rd place, solo, at the Agents at Work hackathon. Expected graduation 2027.',
+    body: 'Co-founder of LM Smart Solutions, building LM-MS and LM Reservations. Best Squad at the Banque Misr Data Governance program, Galactic Problem Solver at NASA Space Apps 2026, Top 20 finalist at the AI Summit 2026 hackathon, and 3rd place, solo, at the Agents at Work hackathon. Expected graduation 2027.',
   },
 ];
 

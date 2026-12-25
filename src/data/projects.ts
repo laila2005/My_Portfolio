@@ -521,7 +521,7 @@ export const projects: Project[] = [
       "On a 452-image test set (single run, threshold 0.5), MobileNetV2 reaches 0.68 accuracy and macro-F1 against 0.63 for the scratch CNN. The frame-level split likely inflates both, so read them as a baseline, not a ceiling",
       "Grad-CAM heatmaps show where the network detected structural damage, so a life-critical prediction can be reviewed rather than taken on trust",
       "Data pipeline with automated ingestion, 224×224 resizing, rotation, flip and zoom augmentation, and normalisation into the -1 to 1 range MobileNetV2 expects",
-      "Streamlit app taking one uploaded image or one camera snapshot at a time, showing confidence metrics and the Grad-CAM output. The "analysing" steps are timed delays, not extra processing",
+      "Streamlit app taking one uploaded image or one camera snapshot at a time, showing confidence metrics and the Grad-CAM output. The \"analysing\" steps are timed delays, not extra processing",
     ],
     gallery: [
       { src: "/crash-detection-cover-v2.webp", alt: "Crash detection model cover image" },

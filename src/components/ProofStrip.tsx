@@ -1,4 +1,4 @@
-import { Building2, Trophy, Rocket, Medal } from 'lucide-react';
+import { Building2, Trophy, Rocket, Medal, Gamepad2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { m as motion } from 'framer-motion';
 
@@ -13,6 +13,12 @@ const items = [
     label: 'Co-Founder',
     detail: 'LM Smart Solutions',
     href: '#experience',
+  },
+  {
+    icon: Gamepad2,
+    label: 'Top 20 Finalist',
+    detail: 'AI Summit 2026 hackathon',
+    href: '#events',
   },
   {
     icon: Trophy,
@@ -45,7 +51,7 @@ const ProofStrip = () => (
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5"
       >
         {items.map(({ icon: Icon, label, detail, href, to }) => {
           const body = (
@@ -62,7 +68,7 @@ const ProofStrip = () => (
             </>
           );
           return (
-            <li key={label}>
+            <li key={label} className="sm:last:col-span-2 lg:last:col-span-1">
               {to ? (
                 <Link to={to} className={cardClass}>
                   {body}

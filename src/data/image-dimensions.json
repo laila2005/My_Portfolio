@@ -122,5 +122,41 @@
   "/logo-96.webp": {
     "w": 96,
     "h": 96
+  },
+  "/ai-summit-2026-stage.webp": {
+    "w": 1400,
+    "h": 787
+  },
+  "/ai-summit-2026-certificate-photo.webp": {
+    "w": 1000,
+    "h": 1333
+  },
+  "/ai-summit-2026-team.webp": {
+    "w": 1200,
+    "h": 900
+  },
+  "/ai-summit-2026-award.webp": {
+    "w": 1200,
+    "h": 900
+  },
+  "/ai-summit-2026-selfie.webp": {
+    "w": 900,
+    "h": 1600
+  },
+  "/ai-summit-2026-badges.webp": {
+    "w": 900,
+    "h": 1200
+  },
+  "/ai-summit-2026-portrait.webp": {
+    "w": 1000,
+    "h": 1333
+  },
+  "/ai-summit-2026-certificate.webp": {
+    "w": 1200,
+    "h": 679
+  },
+  "/heroes-of-egypt-gameplay.webp": {
+    "w": 1400,
+    "h": 796
   }
 }
