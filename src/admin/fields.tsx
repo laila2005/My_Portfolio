@@ -1,10 +1,10 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowUp, ImagePlus, Loader2, Plus, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ImagePlus, Loader2, Plus, Video, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { uploadImage } from './api';
+import { isYoutubeLink, uploadImage, youtubeId } from './api';
 
 /**
  * A labelled control. Pass `htmlFor` when the child is a single input so the
@@ -206,7 +206,7 @@ export const ImageField = ({
   return (
     <Field label={label} hint={hint}>
       <div className="flex gap-3">
-        {value ? (
+        {value && !isYoutubeLink(value) ? (
           <img src={value} alt="" className="h-16 w-24 flex-shrink-0 rounded-lg border border-subtle object-cover" />
         ) : (
           <div className="flex h-16 w-24 flex-shrink-0 items-center justify-center rounded-lg border border-dashed border-subtle text-subtle">
@@ -221,6 +221,64 @@ export const ImageField = ({
             {busy ? 'Uploading…' : 'Upload image'}
           </Button>
           {error && <p className="font-inter text-xs text-red-500">{error}</p>}
+          {isYoutubeLink(value) && (
+            <p role="alert" className="font-inter text-xs text-red-500">
+              This is a video link, and this box needs a picture. Paste the link under "Demo video" and upload a picture here.
+            </p>
+          )}
+        </div>
+      </div>
+    </Field>
+  );
+};
+
+/**
+ * A YouTube link with a preview. Reports the video ID once the link is recognised;
+ * until then it reports the raw text, so half-typed links are kept and can be flagged.
+ */
+export const VideoField = ({
+  label,
+  value,
+  onChange,
+  hint,
+}: {
+  label: string;
+  value: string | undefined;
+  onChange: (value: string | undefined) => void;
+  hint?: string;
+}) => {
+  const id = useId();
+  const videoId = youtubeId(value ?? '');
+  const text = videoId ? `https://youtu.be/${videoId}` : value ?? '';
+  return (
+    <Field label={label} hint={hint} htmlFor={id}>
+      <div className="flex gap-3">
+        {videoId ? (
+          <img src={`https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`} alt="" className="h-16 w-24 flex-shrink-0 rounded-lg border border-subtle object-cover" />
+        ) : (
+          <div className="flex h-16 w-24 flex-shrink-0 items-center justify-center rounded-lg border border-dashed border-subtle text-subtle">
+            <Video size={20} />
+          </div>
+        )}
+        <div className="min-w-0 flex-1 space-y-2">
+          <Input
+            id={id}
+            value={text}
+            placeholder="https://youtu.be/…"
+            onFocus={event => event.target.select()}
+            onChange={event => onChange(youtubeId(event.target.value) || event.target.value || undefined)}
+          />
+          {videoId && (
+            <div className="flex flex-wrap gap-2">
+              <Button type="button" variant="outline" size="sm" asChild>
+                <a href={text} target="_blank" rel="noopener noreferrer">Check the video</a>
+              </Button>
+              <Button type="button" variant="ghost" size="sm" className="text-red-500" onClick={() => onChange(undefined)}>
+                <X size={14} className="mr-1" /> Remove video
+              </Button>
+            </div>
+          )}
+          {text && !videoId && <p role="alert" className="font-inter text-xs text-red-500">That isn't a full YouTube link yet.</p>}
         </div>
       </div>
     </Field>

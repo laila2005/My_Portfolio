@@ -168,13 +168,20 @@ export async function removeCv(): Promise<void> {
   resetCv();
 }
 
-/** Turn "https://youtu.be/ID" or "https://youtube.com/watch?v=ID" (or a bare ID) into the ID. */
+/**
+ * Turn "https://youtu.be/ID" or "https://youtube.com/watch?v=ID" (or a bare ID) into the ID.
+ * If two links ended up in the box, the last one wins, so pasting after an old link replaces it.
+ */
 export function youtubeId(input: string): string {
   const text = input.trim();
-  const match = text.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
-  if (match) return match[1];
+  const matches = [...text.matchAll(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/g)];
+  if (matches.length) return matches[matches.length - 1][1];
   return /^[A-Za-z0-9_-]{11}$/.test(text) ? text : '';
 }
+
+/** A link to a YouTube page, as opposed to a picture (including YouTube's own thumbnail pictures). */
+export const isYoutubeLink = (input: string | undefined): boolean =>
+  /^(?:https?:\/\/)?(?:(?:www|m)\.)?(?:youtu\.be|youtube\.com|youtube-nocookie\.com)\//i.test((input ?? '').trim());
 
 export const slugify = (text: string) =>
   text

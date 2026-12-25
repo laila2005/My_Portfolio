@@ -1,5 +1,6 @@
-import { AreaField, Field, ImageField, LinesField, ListField, SwitchRow, TagsField, TextField } from './fields';
-import { youtubeId } from './api';
+import { useRef } from 'react';
+import { AreaField, Field, ImageField, LinesField, ListField, SwitchRow, TagsField, TextField, VideoField } from './fields';
+import { isYoutubeLink, youtubeId } from './api';
 import type { ContentTable } from '@/hooks/useContent';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -19,8 +20,33 @@ const Group = ({ title, children }: { title: string; children: React.ReactNode }
 
 const select = 'h-10 w-full rounded-md border border-input bg-background px-3 font-inter text-sm text-heading';
 
+/** What stops a project from being saved, or null when it is ready. */
+const checkProject = (d: Data): string | null => {
+  if (!d.title?.trim()) return 'Give the project a title.';
+  if (!d.description?.trim()) return 'Add a description.';
+  if (!d.image?.trim()) return 'Add a cover image.';
+  if (isYoutubeLink(d.image)) return 'The cover image is a video link. Paste it under "Demo video" instead, and upload a picture as the cover.';
+  if ((d.gallery as { src?: string }[] | undefined)?.some(item => isYoutubeLink(item.src))) return 'A gallery picture is a video link. The gallery only shows pictures.';
+  if (d.video && !youtubeId(d.video)) return 'The demo video is not a full YouTube link. Fix it or clear the box.';
+  return null;
+};
+
 export const ProjectForm = ({ value, onChange }: FormProps) => {
   const set = useSetter(value, onChange);
+  const lastVideo = useRef(youtubeId(value.video ?? ''));
+
+  // Buttons such as "Watch on YouTube" repeat the video's address, so they follow it when it changes.
+  const setVideo = (video: string | undefined) => {
+    const next = youtubeId(video ?? '');
+    const previous = lastVideo.current;
+    if (!next || next === previous) return set('video', video);
+    lastVideo.current = next;
+    const links = (value.links as { label: string; url: string }[] | undefined)?.map(link =>
+      previous && isYoutubeLink(link.url) && youtubeId(link.url) === previous ? { ...link, url: `https://youtu.be/${next}` } : link,
+    );
+    onChange({ ...value, video: next, ...(links && { links }) });
+  };
+
   return (
     <div className="space-y-5">
       <Group title="The basics">
@@ -31,10 +57,13 @@ export const ProjectForm = ({ value, onChange }: FormProps) => {
         <SwitchRow label="Show first (featured)" hint="Featured projects appear before the 'See More Projects' button." checked={!!value.featured} onChange={v => set('featured', v)} />
       </Group>
 
-      <Group title="Pictures and video">
-        <ImageField label="Cover image" value={value.image} onChange={v => set('image', v)} hint="The picture on the project card." />
+      <Group title="Demo video">
+        <VideoField label="YouTube link (optional)" value={value.video} onChange={setVideo} hint="Paste the link here. The video plays on the project page, and a 'Watch on YouTube' button that opened the old video is updated too." />
+      </Group>
+
+      <Group title="Pictures">
+        <ImageField label="Cover image" value={value.image} onChange={v => set('image', v)} hint="The picture on the project card. For a video, use the Demo video box above." />
         <SwitchRow label="Show the whole cover (don't crop)" hint="Use for wide banners that would otherwise be cut off." checked={value.imageFit === 'contain'} onChange={v => set('imageFit', v ? 'contain' : undefined)} />
-        <TextField label="YouTube video (optional)" value={value.video ? `https://youtu.be/${value.video}` : ''} onChange={v => set('video', youtubeId(v) || undefined)} hint="Paste the YouTube link; it plays on the project page." />
         <ListField
           label="Gallery"
           items={value.gallery as { src: string; alt: string; caption?: string }[] | undefined}
@@ -173,7 +202,7 @@ export const TABLES: Record<
     blank: () => ({ title: '', description: '', image: '', tech: [], featured: false }),
     describe: d => ({ title: d.title || 'Untitled project', subtitle: d.tagline || d.description || '' }),
     Form: ProjectForm,
-    check: d => (!d.title?.trim() ? 'Give the project a title.' : !d.description?.trim() ? 'Add a description.' : !d.image?.trim() ? 'Add a cover image.' : null),
+    check: checkProject,
   },
   roles: {
     title: 'Experience',
