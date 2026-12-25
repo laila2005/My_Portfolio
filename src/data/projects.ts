@@ -83,9 +83,9 @@ export const projects: Project[] = [
     tech: ["Wessam AI", "AI Agents", "AI", "Vercel"],
     live: "https://lili-hr-agent.vercel.app",
     liveLabel: "Open TalentScout AI",
-    video: "sWYGC3gNatI",
+    video: "fBAYRwGY9zo",
     links: [
-      { label: "Watch on YouTube", url: "https://youtu.be/sWYGC3gNatI" },
+      { label: "Watch on YouTube", url: "https://youtu.be/fBAYRwGY9zo" },
       { label: "Agents at Work Hackathon", url: "https://ai.untap.us/" },
     ],
     status: "3rd Place",
@@ -103,6 +103,10 @@ export const projects: Project[] = [
       {
         heading: "What it is",
         body: "TalentScout AI is a recruiting tool for small and medium-sized businesses. Its agent, Lili, is built on Wessam AI and screens job candidates against a role's requirements so a recruiter can shortlist faster and more consistently.",
+      },
+      {
+        heading: "For universities and companies",
+        body: "The new demo shows how TalentScout AI has grown at LM Smart Solutions. Universities can use it to guide students into their first job: they set up career tracks for their departments, upload up to 100 student CVs at once in English or Arabic, and give each student their three best-fit roles, with quotes from their CV and a plan for what to work on next. Companies describe a role and get a ranked shortlist with the evidence behind each recommendation, then edit and approve every reply before it is sent. All names and data in the demo are fictional.",
       },
       {
         heading: "How screening works",
@@ -277,11 +281,11 @@ export const projects: Project[] = [
       },
       {
         heading: "One codebase, web and native",
-        body: "The frontend is Next.js 16 with React 19, deployed as a web app and packaged as a native Android build with Capacitor 7 — which needs real hardware permissions for audio recording, camera, and audio-mode changes to make calls work on a phone. Mobile got specific attention rather than a shrunken desktop layout: dynamic viewport-height handling so the composer is not hidden behind mobile browser chrome, message bubbles bounded so long text stays readable, deliberate tap-target sizing, and a full-screen image lightbox with a direct download.",
+        body: "The frontend is Next.js 16 with React 19, deployed as a web app and packaged as a native Android build with Capacitor 8 — which needs real hardware permissions for audio recording, camera, and audio-mode changes to make calls work on a phone. Mobile got specific attention rather than a shrunken desktop layout: dynamic viewport-height handling so the composer is not hidden behind mobile browser chrome, message bubbles bounded so long text stays readable, deliberate tap-target sizing, and a full-screen image lightbox with a direct download.",
       },
       {
         heading: "What the latency figure actually measures",
-        body: "The sub-50ms number is a p95 over 1,000 messages, measured end to end rather than at a convenient internal boundary: from the moment Send is pressed on one client, through client-side AES-256-GCM encryption, over the WebSocket, through the server's in-memory socket dispatch, to arrival and render on the receiving client. It was taken under 100 concurrent sessions holding ping/pong keep-alives, not against a single idle connection. Isolating the server's own routing puts it at roughly 3.8–6.2ms on average with a p99 under 12ms, which is the useful part of the breakdown: the bulk of the round trip is network and client work, so that is where any further improvement has to come from.",
+        body: "The sub-50ms number is a p95 over 1,000 messages, measured end to end rather than at a convenient internal boundary: from the moment Send is pressed on one client, over the WebSocket, through the server's in-memory socket dispatch, to arrival and render on the receiving client. It was taken under 100 concurrent sessions holding ping/pong keep-alives, not against a single idle connection. Isolating the server's own routing puts it at roughly 3.8–6.2ms on average with a p99 under 12ms, which is the useful part of the breakdown: the bulk of the round trip is network and client work, so that is where any further improvement has to come from.",
       },
     ],
     featured: true
