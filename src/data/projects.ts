@@ -8,8 +8,8 @@
  * ─── HONESTY CONTRACT FOR THIS FILE ───────────────────────────────────────────
  * `tagline`, `sections`, and `highlights` are restatements or reorganisations of
  * the `description` for that same project, or of a technical write-up supplied
- * by the author for that project (zagel, riselist, inqaz, petpluse, and
- * crash-detection). Nothing here introduces a fact from outside one of those two
+ * by the author for that project (zagel, riselist, inqaz, petpluse,
+ * crash-detection, and heroes-of-egypt). Nothing here introduces a fact from outside one of those two
  * sources — no invented metrics, dates, team sizes, feature lists, or outcomes.
  *
  * inqaz and crash-detection are related but are NOT the same model stack, and the
@@ -40,6 +40,8 @@ export type Project = {
   imageBg?: string;
   /** YouTube video ID to embed on the detail page. */
   video?: string;
+  /** A film hosted on this site, for projects without a YouTube video. `captions` is an English WebVTT file. */
+  trailer?: { src: string; poster: string; captions?: string; note?: string };
   tech: string[];
   languages?: string[];
   github?: string;
@@ -52,6 +54,11 @@ export type Project = {
   liveNote?: string;
   apk?: string;
   featured?: boolean;
+  /**
+   * Show this project even though the admin store has no item with its slug.
+   * The store normally replaces this whole list; once it holds the slug, its copy wins.
+   */
+  codeOnly?: boolean;
   status?: string;
   /** Shown when a repo/demo cannot be linked publicly. */
   note?: string;
@@ -148,6 +155,79 @@ export const projects: Project[] = [
       {
         heading: "More details",
         body: "It is a commercial product, so the demo video is the public view. Architecture and implementation details are shared on request.",
+      },
+    ],
+  },
+  {
+    slug: 'heroes-of-egypt',
+    title: "Heroes of Egypt – Open-World Game in Ramadan Cairo",
+    description: "Heroes of Egypt is an open-world game about two university students, Zain and Nour, who spend Ramadan helping the people of Cairo. Across 13 missions you decorate an alley, race hot meals to people before sunset, drive an ambulance through the rain, fly an air ambulance over the Nile and spend a day in Luxor. You can speak or type to the characters in Egyptian Arabic, and they answer. The AI runs on the player's own PC. Built by a team of four at El Sewedy University of Technology for the AI Summit 2026 hackathon.",
+    tagline: "An open-world game set in Cairo during Ramadan, where you win by helping people.",
+    image: "/heroes-of-egypt/cover-khan-el-khalili.webp",
+    tech: ["Unity 6", "C#", "AI", "Nile-Chat 4B", "Whisper", "Ollama", "Python", "Blender"],
+    languages: ["C#", "Python"],
+    github: "https://github.com/laila2005/Heroes-of-Egypt",
+    sourceStatus: 'public',
+    liveNote: "The game runs on Windows 10 and 11, in Egyptian Arabic. The public repository holds the code and documents only, without the scenes and art.",
+    status: "Top 20 Finalist",
+    role: "Team Wanted Fel Kheir (four students), AI Hackathon, AI Summit 2026",
+    featured: true,
+    codeOnly: true,
+    trailer: {
+      src: "/heroes-of-egypt/trailer.mp4",
+      poster: "/heroes-of-egypt/trailer-poster.webp",
+      captions: "/heroes-of-egypt/trailer.en.vtt",
+      note: "Two-minute trailer, narrated in Egyptian Arabic with English subtitles.",
+    },
+    gallery: [
+      { src: "/heroes-of-egypt/cover-khan-el-khalili.webp", alt: "Zain and Nour walk between spice and glass shops under coloured lanterns at night", caption: "Zain and Nour in Khan el-Khalili" },
+      { src: "/heroes-of-egypt/talk-to-mido.webp", alt: "Zain talks to Mido; a chat box in Arabic shows Mido's words, ready questions and a box to type in", caption: "Talking to Mido in Egyptian Arabic" },
+      { src: "/heroes-of-egypt/hara-ramadan-lights.webp", alt: "A big lantern and strings of lights hang over an alley at night", caption: "Decorate the Hara" },
+      { src: "/heroes-of-egypt/lantern-workshop.webp", alt: "A craftsman stands behind his workbench under large Ramadan lanterns", caption: "The Lantern Workshop" },
+      { src: "/heroes-of-egypt/metro-mission.webp", alt: "Zain waits on the platform of Sadat station while passengers leave a blue train", caption: "A Trust on the Metro" },
+      { src: "/heroes-of-egypt/ambulance-rain-downtown.webp", alt: "An ambulance drives through a rainy Downtown Cairo street", caption: "Ambulance Shift" },
+      { src: "/heroes-of-egypt/ambulance-first-aid.webp", alt: "Zain with two women on a rainy Downtown pavement, with a first-aid tip in Arabic on screen", caption: "First-aid tips during the Ambulance Shift" },
+      { src: "/heroes-of-egypt/air-ambulance-nile.webp", alt: "A white and red ambulance helicopter flies over the Nile and a bridge", caption: "Air Ambulance" },
+      { src: "/heroes-of-egypt/suhoor-jet-car-nile.webp", alt: "A red car speeds across the Nile at night in front of lit towers", caption: "Suhoor on the Nile" },
+      { src: "/heroes-of-egypt/family-iftar.webp", alt: "A family sits around the Iftar table", caption: "The Family Iftar" },
+      { src: "/heroes-of-egypt/sutech-campus.webp", alt: "Students walk in front of the SUTech building, with palm trees and banners", caption: "The SUTech campus" },
+      { src: "/heroes-of-egypt/luxor-balloons.webp", alt: "Hot-air balloons rise over green fields at sunrise", caption: "Balloons over Luxor" },
+      { src: "/heroes-of-egypt/luxor-tomb.webp", alt: "A walkway leads through a tomb with carved walls and a starry ceiling", caption: "Inside a tomb in Luxor" },
+      { src: "/heroes-of-egypt/karnak-night.webp", alt: "Huge temple columns lit from below at night", caption: "Karnak at night" },
+    ],
+    highlights: [
+      "13 story missions, set in Cairo and Luxor",
+      "Speech and typed chat in Egyptian Arabic, with both AI models running offline on the player's PC",
+      "1,655 voice clips in Egyptian Arabic",
+      "About 68,000 lines of C#, including about 22,000 for our building and testing tools",
+      "Street layouts for Downtown and Islamic Cairo built from OpenStreetMap data",
+      "Two players, on a split screen or over a local network",
+      "A rule-based test player that plays missions by itself to find bugs",
+    ],
+    sections: [
+      {
+        heading: "The idea",
+        body: "Many open-world games are set in foreign cities and reward crime. We wanted the opposite: a game set at home, where the way to win is to help someone. The player never steals or fights. A reputation score goes up when you help people and down when you drive recklessly.",
+      },
+      {
+        heading: "What you do",
+        body: "The story starts on the first day at the SUTech campus. From there you ride the metro between Sadat and Attaba to deliver something entrusted to you, hang Ramadan decorations with the neighbourhood kids, make a lantern by hand, and deliver hot meals before the sunset call to prayer. You follow a pickpocket through Khan el-Khalili so the police can make the arrest, take patients to hospital in the rain with first-aid steps along the way, reach a broken-down microbus in a sandstorm, and bring suhoor to the sailing boats on the Nile. On Eid eve you search Cairo for a lost little boy, and the last mission is a day in Luxor. You travel on foot and by metro, car, ambulance, helicopter, hot-air balloon and a car that drives on the Nile.",
+      },
+      {
+        heading: "Talking to the characters",
+        body: "Hold a key and speak Egyptian Arabic, or type. Whisper turns speech into text on the PC, and you can correct the text before you send it. The game first looks for an answer the team wrote. When nothing written fits, Nile-Chat, a 4-billion-parameter Arabic language model, writes a new reply in character, which takes a few seconds. Both are ready-made models that run on the player's own computer, so conversations stay there and work without internet once installed. If the model is missing or slow, the written answers take over.",
+      },
+      {
+        heading: "Building Cairo",
+        body: "Street layouts for Downtown and Islamic Cairo, an area of about 3 by 1.8 km, and the outline of the Nile come from OpenStreetMap data. Landmarks include Al-Moez Street, Khan el-Khalili, Bab Zuweila, Al-Azhar Mosque and Tahrir Square. The city is stylised, not an exact copy. An in-game clock works out Cairo's prayer times from the sun's position, so the Iftar cannon fires at sunset.",
+      },
+      {
+        heading: "Built with",
+        body: "Unity 6 (URP) and C#, with Netcode for GameObjects for two players. Python and Blender for building the city and its models. Ollama runs Nile-Chat 4B, and Whisper handles speech.",
+      },
+      {
+        heading: "Credits",
+        body: "Map data © OpenStreetMap contributors (ODbL). Nile-Chat-4B by MBZUAI France Lab, built on Google's Gemma 3. Trailer narration made with VoiceTut-TTS. Some 3D models and sounds are third-party (Sketchfab, Poly Haven, Quaternius, Pixabay) and are credited in the game.",
       },
     ],
   },

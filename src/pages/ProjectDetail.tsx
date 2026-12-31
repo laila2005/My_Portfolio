@@ -284,6 +284,27 @@ const ProjectDetail = () => {
             )}
           </motion.section>
 
+          {/* Trailer hosted on this site. Nothing but the poster loads until play. */}
+          {project.trailer && (
+            <section className="mb-14" aria-label="Trailer">
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster={project.trailer.poster}
+                aria-label={`${project.title} trailer`}
+                onPlay={() => trackEvent('project_trailer_play', { project: project.slug })}
+                className="aspect-video w-full rounded-2xl border border-subtle bg-black shadow-lg"
+              >
+                <source src={project.trailer.src} type="video/mp4" />
+                {project.trailer.captions && (
+                  <track kind="captions" src={project.trailer.captions} srcLang="en" label="English" default />
+                )}
+              </video>
+              {project.trailer.note && <p className="mt-3 font-inter text-sm text-subtle">{project.trailer.note}</p>}
+            </section>
+          )}
+
           {/* Demo video: privacy-enhanced embed, loaded only when scrolled near. */}
           {project.video && (
             <section className="mb-14" aria-label="Demo video">

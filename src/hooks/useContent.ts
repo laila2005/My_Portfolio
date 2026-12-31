@@ -120,11 +120,13 @@ function useRows(table: ContentTable): { rows: Row[] | null; ready: boolean } {
 export function useProjects(): { projects: Project[]; ready: boolean } {
   const { rows, ready } = useRows('projects');
   if (!rows) return { projects: builtInProjects, ready };
-  return {
-    // `tech` is always a list in the site's code; an item saved without any would otherwise crash it.
-    projects: rows.map(row => ({ tech: [], ...(row.data as unknown as Project), slug: row.slug ?? (row.data.slug as string) })),
-    ready: true,
-  };
+  // `tech` is always a list in the site's code; an item saved without any would otherwise crash it.
+  const projects = rows.map(row => ({ tech: [], ...(row.data as unknown as Project), slug: row.slug ?? (row.data.slug as string) }));
+  // Projects marked `codeOnly` keep their built-in place until the store has its own copy.
+  builtInProjects.forEach((project, index) => {
+    if (project.codeOnly && !projects.some(p => p.slug === project.slug)) projects.splice(index, 0, project as (typeof projects)[number]);
+  });
+  return { projects, ready: true };
 }
 
 export function useRoles(): Role[] {

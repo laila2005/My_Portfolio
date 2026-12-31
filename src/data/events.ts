@@ -39,8 +39,11 @@ export const events: EventEntry[] = [
     place: 'Arab Open University, Egypt',
     result: 'Top 20 finalist',
     summary:
-      'My team, Wanted Fel Kheir from El Sewedy University of Technology, was selected as one of the Top 20 teams for the final round. We entered the AI-driven game development track with Heroes of Egypt, a kind-hearted open-world game set in Cairo during Ramadan, where you can type anything to story characters and an AI model answers in character.',
-    links: [{ label: 'Heroes of Egypt on GitHub', url: 'https://github.com/laila2005/Heroes-of-Egypt' }],
+      'My team, Wanted Fel Kheir from El Sewedy University of Technology, was selected as one of the Top 20 teams for the final round. We entered the AI-driven game development track with Heroes of Egypt, a kind-hearted open-world game set in Cairo during Ramadan, where you can speak or type to the characters in Egyptian Arabic and they answer.',
+    links: [
+      { label: 'See the game and trailer', url: '/projects/heroes-of-egypt' },
+      { label: 'Heroes of Egypt on GitHub', url: 'https://github.com/laila2005/Heroes-of-Egypt' },
+    ],
     photos: [
       {
         src: '/ai-summit-2026-stage.webp',
@@ -67,10 +70,10 @@ export const events: EventEntry[] = [
         focus: '60% 48%',
       },
       {
-        src: '/heroes-of-egypt-gameplay.webp',
-        alt: 'Six Heroes of Egypt screenshots: an ambulance shift in Downtown Cairo, a chat with a character, split screen, an air ambulance, a felucca on the Nile and the SUTech campus',
-        caption: 'Our game, Heroes of Egypt',
-        focus: '12% 50%',
+        src: '/heroes-of-egypt/cover-khan-el-khalili.webp',
+        alt: 'Heroes of Egypt: Zain and Nour walk between spice and glass shops under coloured lanterns at night',
+        caption: 'Our game, Heroes of Egypt: Zain and Nour in Khan el-Khalili',
+        focus: '48% 50%',
       },
       {
         src: '/ai-summit-2026-badges.webp',

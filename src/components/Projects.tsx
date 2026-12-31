@@ -192,7 +192,11 @@ const Projects = () => {
                 "md:col-span-1 lg:col-span-2", // 5
                 "md:col-span-2 lg:col-span-4", // 6
               ];
-              const spanClass = bentoClasses[index % bentoClasses.length];
+              // Six cards end on a row of three, so the last one is not left beside a gap.
+              const spanClass =
+                displayedProjects.length === 6 && index === 3
+                  ? 'md:col-span-2 lg:col-span-2'
+                  : bentoClasses[index % bentoClasses.length];
 
               return (
               <motion.div

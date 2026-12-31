@@ -155,8 +155,60 @@
     "w": 1200,
     "h": 679
   },
-  "/heroes-of-egypt-gameplay.webp": {
-    "w": 1400,
-    "h": 796
+  "/heroes-of-egypt/cover-khan-el-khalili.webp": {
+    "w": 1600,
+    "h": 900
+  },
+  "/heroes-of-egypt/talk-to-mido.webp": {
+    "w": 1600,
+    "h": 900
+  },
+  "/heroes-of-egypt/hara-ramadan-lights.webp": {
+    "w": 1600,
+    "h": 900
+  },
+  "/heroes-of-egypt/lantern-workshop.webp": {
+    "w": 1600,
+    "h": 900
+  },
+  "/heroes-of-egypt/metro-mission.webp": {
+    "w": 1600,
+    "h": 900
+  },
+  "/heroes-of-egypt/ambulance-rain-downtown.webp": {
+    "w": 1600,
+    "h": 900
+  },
+  "/heroes-of-egypt/ambulance-first-aid.webp": {
+    "w": 1600,
+    "h": 900
+  },
+  "/heroes-of-egypt/air-ambulance-nile.webp": {
+    "w": 1600,
+    "h": 900
+  },
+  "/heroes-of-egypt/suhoor-jet-car-nile.webp": {
+    "w": 1600,
+    "h": 900
+  },
+  "/heroes-of-egypt/family-iftar.webp": {
+    "w": 1600,
+    "h": 900
+  },
+  "/heroes-of-egypt/sutech-campus.webp": {
+    "w": 1600,
+    "h": 900
+  },
+  "/heroes-of-egypt/luxor-balloons.webp": {
+    "w": 1600,
+    "h": 900
+  },
+  "/heroes-of-egypt/luxor-tomb.webp": {
+    "w": 1600,
+    "h": 900
+  },
+  "/heroes-of-egypt/karnak-night.webp": {
+    "w": 1600,
+    "h": 900
   }
 }

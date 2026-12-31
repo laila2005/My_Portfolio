@@ -96,6 +96,9 @@ const ProjectGallery = ({ shots, title }: { shots: GalleryShot[]; title: string 
   });
   const known = ratios.filter((r): r is number => r !== null);
   const mixed = known.length > 1 && Math.max(...known) / Math.min(...known) > 1.25;
+  // Wide screenshots get the full width with the rail underneath; beside a tall
+  // rail they shrank to a small picture in a mostly empty stage.
+  const wide = known.length === shots.length && Math.min(...known) > 1.3;
 
   return (
     <div
@@ -113,7 +116,7 @@ const ProjectGallery = ({ shots, title }: { shots: GalleryShot[]; title: string 
         }
       }}
     >
-      <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className={`grid gap-0 ${wide ? '' : 'lg:grid-cols-[minmax(0,1fr)_320px]'}`}>
         {/* ─── Stage ─── */}
         <div className="relative bg-surface-overlay/60 p-5 sm:p-8">
           {/* overflow-hidden here is Embla's viewport; the flex track sits inside. */}
@@ -182,7 +185,7 @@ const ProjectGallery = ({ shots, title }: { shots: GalleryShot[]; title: string 
         </div>
 
         {/* ─── Info rail ─── */}
-        <div className="flex flex-col gap-5 border-t border-subtle p-5 sm:p-6 lg:border-l lg:border-t-0">
+        <div className={`flex flex-col gap-5 border-t border-subtle p-5 sm:p-6 ${wide ? '' : 'lg:border-l lg:border-t-0'}`}>
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
               Step {selected + 1} of {shots.length}
@@ -196,7 +199,7 @@ const ProjectGallery = ({ shots, title }: { shots: GalleryShot[]; title: string 
               come and go, which would jump the whole layout on every swipe. */}
           <p
             aria-live="polite"
-            className="min-h-[5.5rem] font-inter text-sm leading-relaxed text-body"
+            className={`font-inter text-sm leading-relaxed text-body ${wide ? 'min-h-[2.75rem]' : 'min-h-[5.5rem]'}`}
           >
             {active.caption ?? active.alt}
           </p>
