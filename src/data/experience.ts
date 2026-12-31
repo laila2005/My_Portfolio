@@ -14,9 +14,18 @@ export type Role = {
   title: string;
   /** Human-readable range; always include a start date. */
   duration: string;
+  /** First line introduces the role; each later line is one point, bold when it starts with *. */
   summary: string;
   tech: string[];
+  /** The company's own website. */
   link?: string;
+  /** Company logo, shown on its own background so it reads in light and dark mode. */
+  logo?: string;
+  /** The website or app this role delivered, when it has a public address. */
+  projectLink?: string;
+  /** A picture of the work, such as the homepage of that website. */
+  image?: string;
+  imageAlt?: string;
   /** Public demo video. Deeper details are deliberately not published; they are shared on request. */
   demoVideo?: string;
   /**
@@ -39,12 +48,17 @@ export const roles: Role[] = [
     project: 'LM-MS Monitoring System',
     title: 'Co-Founder & Full-Stack Engineer',
     duration: 'Nov 2025 – Present',
-    summary:
-      'Architecting and shipping LM-MS, a monitoring platform for distributed power sites — solar, rectifier, inverter, and generator plants. Covers the telemetry acquisition service, the normalized data model behind it, the operator dashboards and single-site console, catalog-driven reporting, and multi-channel alarm delivery. Also built LM Reservations, a restaurant reservation system for hotels and resorts.',
+    summary: [
+      'Co-founder of LM Smart Solutions, a Cairo company that builds software for hotels and industry.',
+      'Architecting and shipping LM-MS, a monitoring platform for distributed power sites: solar, rectifier, inverter, and generator plants',
+      'Built its telemetry acquisition service and the normalized data model behind it',
+      'Built its operator dashboards, single-site console, catalog-driven reporting, and multi-channel alarm delivery',
+    ].join('\n'),
     // Product stack. Deliberately kept at this level: no versions, hosts, or
     // internal component names — see the case study's disclosure note.
     tech: ['C# / .NET', 'ASP.NET', 'SQL Server', 'Industrial protocols', 'IoT telemetry'],
-    link: 'https://lm-tech-solutions.tech/',
+    link: 'https://lm-tech-solutions.com/',
+    logo: '/logos/lm-smart-solutions.webp',
     demoVideo: 'https://youtu.be/33ZLtyIYzfk',
   },
   {
@@ -52,8 +66,15 @@ export const roles: Role[] = [
     title: 'Data Governance Intern',
     duration: '2 – 27 August 2026',
     badge: 'Internship',
-    summary:
-      "Summer placement in the data analytics division at one of Egypt's largest banks. Profiled a 50,000-record synthetic banking dataset in Python, SQL, and Excel — building data quality scorecards and auditing cross-field validation rules across completeness, consistency, and conformity. Modeled a money-transfer graph in Neo4j to trace lineage across systems, writing Cypher queries and handling CSV ingestion with ISO-8601 normalization and batched imports. Awarded Best Squad of the Program after a board-style executive presentation and technical Q&A before senior banking leadership.",
+    link: 'https://www.banquemisr.com/',
+    logo: '/logos/banque-misr.webp',
+    summary: [
+      "Summer placement in the data analytics division at one of Egypt's largest banks.",
+      '*Awarded Best Squad of the Program after a board-style executive presentation and technical Q&A before senior banking leadership',
+      'Profiled a 50,000-record synthetic banking dataset in Python, SQL, and Excel',
+      'Built data quality scorecards and audited cross-field validation rules across completeness, consistency, and conformity',
+      'Modeled a money-transfer graph in Neo4j to trace lineage across systems, with Cypher queries and batched CSV imports',
+    ].join('\n'),
     tech: ['Python', 'SQL', 'Neo4j / Cypher', 'Data Profiling', 'MDM', 'Data Lifecycle Management', 'Excel'],
   },
   {
@@ -61,8 +82,13 @@ export const roles: Role[] = [
     project: 'Bagi Job Platform (bagijob.com)',
     title: 'Full-Stack Engineer (Freelance)',
     duration: 'Aug 2025 – Oct 2025',
-    summary:
-      "Took over an unfinished job portal and shipped it: completed the work a previous developer left incomplete, then built the payment and admin layers behind bagijob.com — Stripe subscription processing, automated revenue calculation, real-time approval notifications, and Bunny CDN video delivery. Also produced a revised technical plan for the platform's next phase.",
+    summary: [
+      'Took over an unfinished job portal and shipped it.',
+      'Completed the work a previous developer left incomplete',
+      'Built Stripe subscription processing and automated revenue calculation',
+      'Added real-time approval notifications and Bunny CDN video delivery',
+      "Produced a revised technical plan for the platform's next phase",
+    ].join('\n'),
     tech: ['React.js', 'Stripe', 'Bunny CDN', 'REST API', 'Tailwind CSS'],
   },
 ];

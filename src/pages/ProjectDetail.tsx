@@ -19,6 +19,7 @@ import PageLoader from '@/components/PageLoader';
 import PhotoViewer from '@/components/PhotoViewer';
 import ShareLinks from '@/components/ShareLinks';
 import { trackEvent } from '@/lib/track';
+import { screenshotProjects } from '@/data/story-pictures';
 import { isLogo, isPortrait, isRemote, pickHero, placePictures, sizeOf, splitTitle, type Shot } from '@/lib/project-story';
 
 /**
@@ -126,14 +127,22 @@ const ProjectDetail = () => {
   // The viewer has no Radix trigger, so keyboard focus is returned by hand.
   const opener = useRef<HTMLButtonElement | null>(null);
 
+  // Only a new address goes to the top. `project` is a fresh object on every render,
+  // so tying this to it would jump the page each time a picture opens or closes.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
+
+  const pageTitle = project ? `${project.title} | ${SITE}` : `Project not found | ${SITE}`;
+  const pageDescription = project ? project.tagline ?? project.description : null;
+
   useEffect(() => {
     const previousTitle = document.title;
     const meta = document.querySelector('meta[name=description]');
     const previousDescription = meta?.getAttribute('content') ?? null;
 
-    document.title = project ? `${project.title} | ${SITE}` : `Project not found | ${SITE}`;
-    if (project) meta?.setAttribute('content', project.tagline ?? project.description);
-    window.scrollTo(0, 0);
+    document.title = pageTitle;
+    if (pageDescription) meta?.setAttribute('content', pageDescription);
 
     return () => {
       document.title = previousTitle;
@@ -141,7 +150,7 @@ const ProjectDetail = () => {
         meta.setAttribute('content', previousDescription);
       }
     };
-  }, [project]);
+  }, [pageTitle, pageDescription]);
 
   // A project that exists only in the admin store is not known until it loads.
   if (!project && !ready) return <PageLoader />;
@@ -376,6 +385,7 @@ const ProjectDetail = () => {
                   </section>
                   {pictures[i]?.map(row => {
                     const phones = isPortrait(row[0].src);
+                    const matted = !phones && screenshotProjects.has(project.slug);
                     return (
                       <div
                         key={row[0].src}
@@ -391,9 +401,13 @@ const ProjectDetail = () => {
                               type="button"
                               onClick={e => openPicture(shot, e.currentTarget)}
                               aria-label={`Enlarge picture: ${shot.caption ?? shot.alt}`}
-                              className={`block w-full overflow-hidden bg-surface-overlay ${phones ? 'rounded-3xl border border-subtle' : 'rounded-2xl'} ${focusRing}`}
+                              className={`block w-full overflow-hidden ${
+                                matted
+                                  ? `rounded-2xl bg-[#d9ccf8] p-3 dark:bg-[#33265f] sm:rounded-3xl ${row.length > 1 ? 'sm:p-6' : 'sm:p-10'}`
+                                  : `bg-surface-overlay ${phones ? 'rounded-3xl border border-subtle' : 'rounded-2xl'}`
+                              } ${focusRing}`}
                             >
-                              <Picture shot={shot} className="mx-auto h-auto max-h-[720px] w-full object-contain" />
+                              <Picture shot={shot} className={`mx-auto h-auto w-full ${matted ? 'rounded-md shadow-[0_10px_30px_-8px_rgba(45,20,105,0.45)] ring-1 ring-[#3c1a8a]/15 sm:rounded-lg' : 'max-h-[720px] object-contain'}`} />
                             </button>
                             {shot.caption && <figcaption className="mt-3 font-inter text-[14.5px] leading-normal text-body">{shot.caption}</figcaption>}
                           </figure>

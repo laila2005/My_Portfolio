@@ -70,6 +70,8 @@ export type Project = {
   tagline?: string;
   /** Only set where the existing copy already states it. */
   role?: string;
+  /** Employer it was built for. Must match a company in the work history, which then lists this project. */
+  company?: string;
   gallery?: { src: string; alt: string; caption?: string }[];
   sourceStatus?: 'public' | 'private';
   /** Rendered instead of a repo link when the source is private. */
@@ -97,6 +99,7 @@ export const projects: Project[] = [
     ],
     status: "3rd Place",
     role: "Solo builder, Agents at Work virtual hackathon",
+    company: "LM Smart Solutions",
     featured: true,
     // Screenshots from the app's own sample mode: every person and organisation is made up.
     gallery: [
@@ -153,6 +156,7 @@ export const projects: Project[] = [
     sourceStatus: 'private',
     privateNote: "This is a commercial product, so details are shared on request.",
     role: "LM Smart Solutions",
+    company: "LM Smart Solutions",
     featured: true,
     highlights: [
       "Restaurant reservation system for hotels and resorts",

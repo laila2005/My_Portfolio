@@ -1,4 +1,10 @@
 /**
+ * Projects whose pictures are light app screenshots. A white screen has no visible edge
+ * on the light page, so these sit on a tinted mat; photos and game scenes do not.
+ */
+export const screenshotProjects = new Set(['talentscout-ai-lili', 'petpluse']);
+
+/**
  * Which pictures follow which section on a project page.
  *
  * Keyed by project slug, then by the exact section heading; the values are file

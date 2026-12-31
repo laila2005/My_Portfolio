@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { AreaField, Field, ImageField, LinesField, ListField, SwitchRow, TagsField, TextField, VideoField } from './fields';
 import { isYoutubeLink, youtubeId } from './api';
-import type { ContentTable } from '@/hooks/useContent';
+import { useRoles, type ContentTable } from '@/hooks/useContent';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Data = Record<string, any>;
@@ -34,6 +34,7 @@ const checkProject = (d: Data): string | null => {
 export const ProjectForm = ({ value, onChange }: FormProps) => {
   const set = useSetter(value, onChange);
   const lastVideo = useRef(youtubeId(value.video ?? ''));
+  const companies = [...new Set([...useRoles().map(role => role.company), value.company as string | undefined])].filter(Boolean);
 
   // Buttons such as "Watch on YouTube" repeat the video's address, so they follow it when it changes.
   const setVideo = (video: string | undefined) => {
@@ -116,6 +117,14 @@ export const ProjectForm = ({ value, onChange }: FormProps) => {
         <TagsField label="Technologies" value={value.tech} onChange={v => set('tech', v)} hint="Shown as chips. They also decide which filter the project appears under." />
         <TagsField label="Languages" value={value.languages} onChange={v => set('languages', v)} />
         <TextField label="Your role" value={value.role} onChange={v => set('role', v)} />
+        <Field label="Company (optional)" hint="Pick the job this belongs to. The project then also appears under that job in the Experience section.">
+          <select className={select} value={value.company ?? ''} onChange={e => set('company', e.target.value || undefined)}>
+            <option value="">Not part of a job</option>
+            {companies.map(company => (
+              <option key={company} value={company}>{company}</option>
+            ))}
+          </select>
+        </Field>
         <LinesField label="Highlights" value={value.highlights} onChange={v => set('highlights', v)} />
         <ListField
           label="Sections"
@@ -144,19 +153,31 @@ export const RoleForm = ({ value, onChange }: FormProps) => {
         <TextField label="Job title" value={value.title} onChange={v => set('title', v)} placeholder="Co-Founder & Full-Stack Engineer" />
         <TextField label="Company" value={value.company} onChange={v => set('company', v)} />
         <TextField label="Product or project (optional)" value={value.project} onChange={v => set('project', v)} />
-        <TextField label="Dates" value={value.duration} onChange={v => set('duration', v)} placeholder="Nov 2025 – Present" hint="Always include a start date." />
+        <TextField label="Dates" value={value.duration} onChange={v => set('duration', v)} placeholder="Nov 2025 – Present" hint="Write the month and year, like Aug 2025 – Oct 2025. They place the bar on the calendar." />
         <TextField label="Badge (optional)" value={value.badge} onChange={v => set('badge', v)} placeholder="Internship" />
-        <AreaField label="What you did" value={value.summary} onChange={v => set('summary', v)} rows={6} />
+        <AreaField
+          label="What you did"
+          value={value.summary}
+          onChange={v => set('summary', v)}
+          rows={9}
+          hint="The first line introduces the job. Put each point on its own line. Start a line with * to make it bold."
+        />
         <TagsField label="Skills used" value={value.tech} onChange={v => set('tech', v)} />
       </Group>
       <Group title="Links">
         <TextField label="Company website (optional)" value={value.link} onChange={v => set('link', v)} />
+        <TextField label="Website or app you worked on (optional)" value={value.projectLink} onChange={v => set('projectLink', v)} hint="Turns the product name into a link. Check that the address opens." />
         <TextField
           label="Demo video (optional)"
           value={value.demoVideo}
           onChange={v => set('demoVideo', v)}
           hint="Adds 'Watch the demo video' and 'Request details' buttons to this role."
         />
+      </Group>
+      <Group title="Pictures">
+        <ImageField label="Company logo (optional)" value={value.logo} onChange={v => set('logo', v)} hint="Use one with a solid background, so it shows in light and dark mode." />
+        <ImageField label="Picture of the work (optional)" value={value.image} onChange={v => set('image', v)} hint="For example the homepage of the website you built." />
+        {value.image && <TextField label="Describe the picture (for screen readers)" value={value.imageAlt} onChange={v => set('imageAlt', v)} />}
       </Group>
     </div>
   );
