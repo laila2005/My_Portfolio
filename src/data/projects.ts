@@ -82,13 +82,13 @@ export const projects: Project[] = [
   {
     slug: 'talentscout-ai-lili',
     title: "TalentScout AI – Lili, the CV-Screening Agent",
-    description: "AI recruiting agent for small and medium-sized businesses. Lili reads CVs, scores candidates against a weighted rubric, sorts them into tiers, and drafts interview questions and candidate emails. Lili is built on Wessam AI. Built solo; 3rd place at the Agents at Work virtual hackathon.",
+    description: "TalentScout AI helps companies shortlist candidates and helps universities guide students into their first job. Its AI agent, Lili, reads each CV, scores it against the role, and shows the evidence behind every recommendation. It started as my solo entry to the Agents at Work virtual hackathon, where it placed 3rd, and it is now a product of LM Smart Solutions.",
     tagline: "An AI agent that screens CVs against a role's requirements and drafts the next step.",
     image: "/talentscout-cover.webp",
     imageFit: 'contain',
     imageBg: '#08080b',
-    tech: ["Wessam AI", "AI Agents", "AI", "Vercel"],
-    live: "https://lili-hr-agent.vercel.app",
+    tech: ["Claude", "AI Agents", "MCP", "React", "TypeScript", "Node.js", "Supabase"],
+    live: "https://lili.lm-tech-solutions.com/app",
     liveLabel: "Open TalentScout AI",
     video: "fBAYRwGY9zo",
     links: [
@@ -98,30 +98,41 @@ export const projects: Project[] = [
     status: "3rd Place",
     role: "Solo builder, Agents at Work virtual hackathon",
     featured: true,
+    // Screenshots from the app's own sample mode: every person and organisation is made up.
+    gallery: [
+      { src: "/talentscout/shortlist.webp", alt: "Shortlist for a Senior React Developer role: candidates ranked by match score, each marked Interview, Maybe or Not a fit", caption: "The ranked shortlist for one role" },
+      { src: "/talentscout/role-setup.webp", alt: "New role form with sliders for skills, experience, impact and leadership that add up to 100 percent", caption: "Choosing what matters most for a role" },
+      { src: "/talentscout/scorecard.webp", alt: "A candidate's page with a score of 91, the reasons for an Interview recommendation and two quotes from the CV", caption: "Why Lili recommends a candidate, with quotes from the CV" },
+      { src: "/talentscout/approve-email.webp", alt: "A drafted feedback email with an Approve and send button, above interview questions with what to listen for", caption: "A drafted email to edit and approve, above the interview questions" },
+      { src: "/talentscout/student-upload.webp", alt: "A university adds a batch of student CVs; each one gets a quick match to a job role", caption: "A university adding a batch of student CVs" },
+      { src: "/talentscout/career-report.webp", alt: "A student's career report with three best-fit roles, what is shown and missing for each, and a gap plan", caption: "A student's career report and gap plan" },
+      { src: "/talentscout/ask-lili.webp", alt: "Ask Lili chat answering which students are ready for Data Analyst roles", caption: "Asking Lili which students are ready (sample answer)" },
+    ],
     highlights: [
       "3rd place at the Agents at Work virtual hackathon, entered and built solo",
-      "Agent Lili is built on Wessam AI; it reads CVs (PDF, Word or text) and extracts name, tech stack and experience",
-      "Scores each candidate against a weighted rubric and a minimum-experience requirement, then assigns Fast-Track, Review or Below Bar",
-      "Produces a scorecard with strengths, gaps and verification flags, plus interview questions and drafted invitations or rejection feedback",
-      "Single or bulk CV upload, a filterable candidate pipeline and CSV export",
-      "Per-recruiter sign-in with row-level security, so each recruiter sees only their own data",
+      "Reads CVs in PDF, Word (.docx) or text, in English or Arabic, up to 100 at once",
+      "Scores each CV on skills, experience, impact and leadership, plus the role's must-have skills and minimum years",
+      "Shows strengths, gaps and points to verify, with quotes from the CV",
+      "Writes interview questions with what to listen for, and drafts emails to edit",
+      "Bias-free mode hides names and emails while you compare candidates",
+      "Row-level security keeps each company's data separate, with Head of HR, Recruiter and Viewer access",
     ],
     sections: [
       {
         heading: "What it is",
-        body: "TalentScout AI is a recruiting tool for small and medium-sized businesses. Its agent, Lili, is built on Wessam AI and screens job candidates against a role's requirements so a recruiter can shortlist faster and more consistently.",
+        body: "TalentScout AI is a recruiting tool for small and medium-sized businesses, and a career guidance tool for universities. The first version was built on Wesam.ai. Today its agent, Lili, is my own agent program that uses Claude and works through the app's MCP tools. The app itself is built with React, TypeScript, Node.js and Supabase.",
       },
       {
         heading: "For universities and companies",
-        body: "The new demo shows how TalentScout AI has grown at LM Smart Solutions. Universities can use it to guide students into their first job: they set up career tracks for their departments, upload up to 100 student CVs at once in English or Arabic, and give each student their three best-fit roles, with quotes from their CV and a plan for what to work on next. Companies describe a role and get a ranked shortlist with the evidence behind each recommendation, then edit and approve every reply before it is sent. All names and data in the demo are fictional.",
+        body: "Universities set up career tracks for their departments and upload up to 100 student CVs at once, in English or Arabic. Each student gets their three best-fit roles, with quotes from their CV and a plan for what to work on next. Companies describe a role and get a ranked shortlist with the evidence behind each recommendation. Both can ask Lili questions in a chat, about one person or about everyone. All names and data in the pictures and the demo are fictional.",
       },
       {
         heading: "How screening works",
-        body: "You set up a role with a minimum-experience requirement and a rubric, then upload one CV or import several, which are screened in parallel. Lili extracts the candidate's details, matches them against the must-have requirements, scores them on the rubric, and assigns a tier. Each candidate gets a scorecard with strengths, gaps and verification flags, and a one-sentence summary.",
+        body: "You set up a role with its must-have skills, minimum years, and how much skills, experience, impact and leadership should count. Screening starts as soon as CVs are uploaded. Lili scores each CV and recommends Interview, Maybe or Not a fit. Every candidate gets a page with strengths, gaps, points to verify and a short summary, with quotes from the CV.",
       },
       {
         heading: "From shortlist to outreach",
-        body: "Lili generates interview questions with guidance on what a strong answer looks like, and drafts interview invitations or rejection feedback. Emails go out as a pre-filled Gmail draft or through background sending via Brevo or Resend. The pipeline can be filtered, compared and exported to CSV, and the app estimates recruiter time and cost saved from assumptions the user enters.",
+        body: "Lili writes up to five interview questions for each candidate, with what to listen for and a warning sign. It also drafts the interview invitation or the feedback email, which is sent from the company's own mailbox. By default, rejections wait for a person to approve them and invitations go out automatically; one setting makes every email wait. The shortlist can be filtered and exported to CSV, and the app estimates the recruiter time and cost saved.",
       },
       {
         heading: "The hackathon",

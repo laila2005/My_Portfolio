@@ -242,5 +242,33 @@
   "/ai-summit-2026-final-banner.webp": {
     "w": 900,
     "h": 1586
+  },
+  "/talentscout/role-setup.webp": {
+    "w": 1440,
+    "h": 900
+  },
+  "/talentscout/shortlist.webp": {
+    "w": 1440,
+    "h": 900
+  },
+  "/talentscout/scorecard.webp": {
+    "w": 1440,
+    "h": 900
+  },
+  "/talentscout/approve-email.webp": {
+    "w": 1440,
+    "h": 900
+  },
+  "/talentscout/student-upload.webp": {
+    "w": 1440,
+    "h": 900
+  },
+  "/talentscout/career-report.webp": {
+    "w": 1440,
+    "h": 900
+  },
+  "/talentscout/ask-lili.webp": {
+    "w": 1440,
+    "h": 750
   }
 }
