@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Session } from '@supabase/supabase-js';
-import { ArrowLeft, Loader2, LogOut } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, Loader2, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -50,12 +50,14 @@ const Notice = ({ title, children }: { title: string; children: React.ReactNode 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!supabase) return;
+    setShowPassword(false);
     setBusy(true);
     setError('');
     const { error: failure } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
@@ -72,7 +74,28 @@ const Login = () => {
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="admin-password">Password</Label>
-        <Input id="admin-password" type="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} />
+        <div className="relative">
+          <Input
+            id="admin-password"
+            type={showPassword ? 'text' : 'password'}
+            autoComplete="current-password"
+            autoCapitalize="none"
+            spellCheck={false}
+            required
+            className="pr-11"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword(shown => !shown)}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-controls="admin-password"
+            className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-md text-subtle hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
       {error && <p role="alert" className="font-inter text-sm text-red-500">{error}</p>}
       <Button type="submit" className="w-full" disabled={busy}>
