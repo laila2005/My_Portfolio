@@ -64,6 +64,9 @@ export const ProjectForm = ({ value, onChange }: FormProps) => {
       <Group title="Pictures">
         <ImageField label="Cover image" value={value.image} onChange={v => set('image', v)} hint="The picture on the project card. For a video, use the Demo video box above." />
         <SwitchRow label="Show the whole cover (don't crop)" hint="Use for wide banners that would otherwise be cut off." checked={value.imageFit === 'contain'} onChange={v => set('imageFit', v ? 'contain' : undefined)} />
+        {value.imageFit === 'contain' && (
+          <TextField label="Colour around the cover (optional)" value={value.imageBg} onChange={v => set('imageBg', v)} placeholder="#0d2f28" hint="Fills the empty space next to the cover. Use the cover's own background colour so it blends in." />
+        )}
         <ListField
           label="Gallery"
           items={value.gallery as { src: string; alt: string; caption?: string }[] | undefined}
