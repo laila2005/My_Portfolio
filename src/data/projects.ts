@@ -161,7 +161,7 @@ export const projects: Project[] = [
   {
     slug: 'heroes-of-egypt',
     title: "Heroes of Egypt – Open-World Game in Ramadan Cairo",
-    description: "Heroes of Egypt is an open-world game about two university students, Zain and Nour, who spend Ramadan helping the people of Cairo. Across 13 missions you decorate an alley, race hot meals to people before sunset, drive an ambulance through the rain, fly an air ambulance over the Nile and spend a day in Luxor. You can speak or type to the characters in Egyptian Arabic, and they answer. The AI runs on the player's own PC. Built by a team of four at El Sewedy University of Technology for the AI Summit 2026 hackathon.",
+    description: "Heroes of Egypt is an open-world game about two university students, Zain and Nour, who spend Ramadan helping the people of Cairo. Across 13 missions you decorate an alley, race hot meals to people before sunset, drive an ambulance through the rain, fly an air ambulance over the Nile and spend a day in Luxor. You can speak or type to the characters in Egyptian Arabic, and they answer. The AI runs on the player's own PC. Built by a team of five at El Sewedy University of Technology for the AI Summit 2026 hackathon.",
     tagline: "An open-world game set in Cairo during Ramadan, where you win by helping people.",
     image: "/heroes-of-egypt/cover-khan-el-khalili.webp",
     tech: ["Unity 6", "C#", "AI", "Nile-Chat 4B", "Whisper", "Ollama", "Python", "Blender"],
@@ -170,7 +170,7 @@ export const projects: Project[] = [
     sourceStatus: 'public',
     liveNote: "The game runs on Windows 10 and 11, in Egyptian Arabic. The public repository holds the code and documents only, without the scenes and art.",
     status: "Top 20 Finalist",
-    role: "Team Wanted Fel Kheir (four students), AI Hackathon, AI Summit 2026",
+    role: "Team leader and full-stack developer, team Wanted Fel Kheir (five students), AI Summit 2026 hackathon",
     featured: true,
     codeOnly: true,
     trailer: {
@@ -224,6 +224,10 @@ export const projects: Project[] = [
       {
         heading: "Built with",
         body: "Unity 6 (URP) and C#, with Netcode for GameObjects for two players. Python and Blender for building the city and its models. Ollama runs Nile-Chat 4B, and Whisper handles speech.",
+      },
+      {
+        heading: "The team",
+        body: "Wanted Fel Kheir is a team of five students at El Sewedy University of Technology. Laila Mohamed: team leader and full-stack developer. Judy Adham: AI and dialogue systems. Mariam Shebl: game and level design. Mostafa Fathy: 3D art and world building. Rahma Mohamed: QA testing and UI/UX.",
       },
       {
         heading: "Credits",
