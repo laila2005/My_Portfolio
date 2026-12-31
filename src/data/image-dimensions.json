@@ -210,5 +210,37 @@
   "/heroes-of-egypt/karnak-night.webp": {
     "w": 1600,
     "h": 900
+  },
+  "/ai-summit-2026-final-team.webp": {
+    "w": 1140,
+    "h": 912
+  },
+  "/ai-summit-2026-final-hall-selfie.webp": {
+    "w": 1400,
+    "h": 1050
+  },
+  "/ai-summit-2026-final-stand.webp": {
+    "w": 1400,
+    "h": 1050
+  },
+  "/ai-summit-2026-final-demo.webp": {
+    "w": 1300,
+    "h": 1122
+  },
+  "/ai-summit-2026-final-laila-wall.webp": {
+    "w": 1000,
+    "h": 1333
+  },
+  "/ai-summit-2026-final-wall-group.webp": {
+    "w": 1400,
+    "h": 1050
+  },
+  "/ai-summit-2026-final-lobby-group.webp": {
+    "w": 1400,
+    "h": 1050
+  },
+  "/ai-summit-2026-final-banner.webp": {
+    "w": 900,
+    "h": 1586
   }
 }

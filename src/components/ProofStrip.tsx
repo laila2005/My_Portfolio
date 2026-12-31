@@ -16,7 +16,7 @@ const items = [
   },
   {
     icon: Gamepad2,
-    label: 'Top 20 Finalist',
+    label: '9th Place',
     detail: 'AI Summit 2026 hackathon',
     href: '#events',
   },

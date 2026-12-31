@@ -112,9 +112,9 @@ export const certifications: Credential[] = [
   },
   {
     kind: 'certification',
-    title: 'Top 20 Finalist — AI Hackathon, AI Summit 2026',
+    title: '9th Place — AI Hackathon, AI Summit 2026',
     detail:
-      'Selected with team Wanted Fel Kheir as one of the Top 20 teams for the final round of the Arab Open University hackathon, with our game Heroes of Egypt. The certificate recognises qualifying among the Top 25 teams.',
+      'Led team Wanted Fel Kheir to 9th place in the final of the Arab Open University hackathon with our game Heroes of Egypt, after being selected as one of the Top 20 teams for the final round. The certificate recognises qualifying among the Top 25 teams.',
     period: 'Dec 2026',
     localProof: '/ai-summit-2026-certificate.webp',
   },

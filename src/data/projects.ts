@@ -169,8 +169,8 @@ export const projects: Project[] = [
     github: "https://github.com/laila2005/Heroes-of-Egypt",
     sourceStatus: 'public',
     liveNote: "The game runs on Windows 10 and 11, in Egyptian Arabic. The public repository holds the code and documents only, without the scenes and art.",
-    status: "Top 20 Finalist",
-    role: "Team leader and full-stack developer, team Wanted Fel Kheir (five students), AI Summit 2026 hackathon",
+    status: "9th Place",
+    role: "Team leader, full-stack developer and 3D artist, team Wanted Fel Kheir (five students), AI Summit 2026 hackathon",
     featured: true,
     codeOnly: true,
     trailer: {
@@ -227,7 +227,7 @@ export const projects: Project[] = [
       },
       {
         heading: "The team",
-        body: "Wanted Fel Kheir is a team of five students at El Sewedy University of Technology. Laila Mohamed: team leader and full-stack developer. Judy Adham: AI and dialogue systems. Mariam Shebl: game and level design. Mostafa Fathy: 3D art and world building. Rahma Mohamed: QA testing and UI/UX.",
+        body: "Wanted Fel Kheir is a team of five students at El Sewedy University of Technology. Laila Mohamed: team leader, full-stack developer and 3D artist. Judy Adham: AI and dialogue systems. Mariam Shebl: game and level design. Mostafa Fathy and Rahma Mohamed: testing.",
       },
       {
         heading: "Credits",

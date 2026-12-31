@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { m as motion } from 'framer-motion';
 import * as Dialog from '@radix-ui/react-dialog';
-import { ArrowUpRight, Award, Calendar, ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react';
+import { ArrowUpRight, Calendar, ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react';
 import { events, type EventEntry } from '@/data/events';
 import dims from '@/data/image-dimensions.json';
 import InkUnderline from './InkUnderline';
@@ -103,7 +103,62 @@ const PhotoViewer = ({
   );
 };
 
+/** Photos shown before "Show all" is pressed. */
+const FIRST_PHOTOS = 9;
+
+/** One event as a badge on a lanyard. Its cover is the event's first photo. */
+const EventPass = ({ event, selected, onSelect }: { event: EventEntry; selected: boolean; onSelect: () => void }) => {
+  const cover = event.photos[0];
+  const size = imageDimensions[cover.src];
+
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-pressed={selected}
+      aria-controls="event-story"
+      className="group relative w-[48%] max-w-[340px] origin-top pt-16 text-left outline-none transition-transform duration-500 motion-safe:hover:rotate-[1.5deg] sm:pt-24"
+    >
+      <span aria-hidden="true" className="absolute left-1/2 top-0 h-[4.5rem] w-4 -translate-x-1/2 bg-purple-700 sm:h-[6.5rem] sm:w-[22px]" />
+      <span
+        className={`relative block overflow-hidden rounded-2xl border bg-surface-elevated shadow-lg transition-shadow group-focus-visible:ring-2 group-focus-visible:ring-primary group-focus-visible:ring-offset-4 ${
+          selected ? 'border-primary ring-2 ring-primary' : 'border-subtle'
+        }`}
+      >
+        <span
+          aria-hidden="true"
+          className="absolute left-1/2 top-2.5 z-10 h-2 w-9 -translate-x-1/2 rounded-full bg-surface sm:top-3 sm:h-[11px] sm:w-[54px]"
+        />
+        <img
+          src={cover.src}
+          alt=""
+          width={size?.w}
+          height={size?.h}
+          loading="lazy"
+          decoding="async"
+          style={{ objectPosition: cover.focus }}
+          className={`aspect-[5/4] w-full object-cover transition-[filter] duration-500 ${
+            selected ? '' : 'saturate-50 group-hover:saturate-100'
+          }`}
+        />
+        <span className="block bg-purple-700 px-3 py-2 text-xs font-bold text-white sm:px-5 sm:py-2.5 sm:text-sm">{event.result}</span>
+        <span className="block p-3 sm:p-5">
+          <span className="block font-poppins text-sm font-extrabold leading-tight text-heading sm:text-lg">{event.name}</span>
+          <span className="mt-1.5 block font-inter text-xs leading-relaxed text-body sm:text-sm">
+            {event.team}
+            <br />
+            {event.date}
+          </span>
+        </span>
+      </span>
+    </button>
+  );
+};
+
 const Events = () => {
+  const [selectedId, setSelectedId] = useState(events[0].id);
+  const [showAll, setShowAll] = useState(false);
+  const event = events.find(e => e.id === selectedId) ?? events[0];
   const [open, setOpen] = useState<{ event: EventEntry; index: number } | null>(null);
   // The viewer has no Radix trigger, so remember which photo opened it and
   // return keyboard focus there when it closes.
@@ -112,7 +167,7 @@ const Events = () => {
   return (
     <section id="events" className="relative overflow-hidden bg-surface py-24 transition-colors duration-500">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-16 text-center">
+        <div className="mb-8 text-center">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -124,96 +179,104 @@ const Events = () => {
           </motion.h2>
           <InkUnderline />
           <p className="mx-auto max-w-2xl font-inter text-lg text-body">
-            Hackathons I took part in, and the people I built with.
+            Hackathons I took part in, and the people I built with. Pick a pass to see its photos.
           </p>
         </div>
 
-        <div className="space-y-12">
-          {events.map(event => (
-            <motion.article
-              key={event.id}
-              aria-labelledby={`event-${event.id}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.5 }}
-              className="rounded-3xl border border-subtle bg-surface-elevated p-5 shadow-sm sm:p-8"
-            >
-              <div className="mb-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10">
-                <div>
-                  <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-white">
-                    <Award size={14} aria-hidden="true" />
-                    {event.result}
-                  </span>
-                  <h3 id={`event-${event.id}`} className="mb-3 font-poppins text-2xl font-black text-heading">
-                    {event.name}
-                  </h3>
-                  <p className="flex flex-wrap gap-x-5 gap-y-1.5 font-inter text-sm text-subtle">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Calendar size={14} aria-hidden="true" />
-                      {event.date}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <MapPin size={14} aria-hidden="true" />
-                      {event.place}
-                    </span>
-                  </p>
-                </div>
-                <div>
-                  <p className="mb-4 font-inter leading-relaxed text-body">{event.summary}</p>
-                  <div className="flex flex-wrap gap-3">
-                    {event.links.map(link =>
-                      link.url.startsWith('/') ? (
-                        <Link key={link.url} to={link.url} className={linkClass}>
-                          {link.label}
-                        </Link>
-                      ) : (
-                        <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                          {link.label}
-                          <ArrowUpRight size={15} aria-hidden="true" />
-                        </a>
-                      )
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* One large photo plus squares. 5 or 9 photos fill the desktop grid exactly. */}
-              <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
-                {event.photos.map((photo, index) => {
-                  const size = imageDimensions[photo.src];
-                  return (
-                    <li
-                      key={photo.src}
-                      className={index === 0 ? 'col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto' : 'aspect-square'}
-                    >
-                      <button
-                        type="button"
-                        onClick={e => {
-                          opener.current = e.currentTarget;
-                          setOpen({ event, index });
-                        }}
-                        aria-label={`Open photo: ${photo.caption}`}
-                        className="group relative block h-full w-full overflow-hidden rounded-2xl bg-surface-overlay outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                      >
-                        <img
-                          src={photo.src}
-                          alt={photo.alt}
-                          width={size?.w}
-                          height={size?.h}
-                          loading="lazy"
-                          decoding="async"
-                          style={{ objectPosition: photo.focus }}
-                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </motion.article>
+        <div role="group" aria-label="Choose an event" className="flex items-start justify-center gap-3 sm:gap-12 lg:gap-20">
+          {events.map(e => (
+            <EventPass
+              key={e.id}
+              event={e}
+              selected={e.id === event.id}
+              onSelect={() => {
+                if (e.id !== event.id) setShowAll(false);
+                setSelectedId(e.id);
+              }}
+            />
           ))}
         </div>
+
+        <motion.article
+          key={event.id}
+          id="event-story"
+          aria-labelledby={`event-${event.id}`}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4 }}
+          className="mt-14 grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12"
+        >
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h3 id={`event-${event.id}`} className="mb-3 font-poppins text-2xl font-black text-heading">
+              {event.name}
+            </h3>
+            <p className="mb-4 flex flex-wrap gap-x-5 gap-y-1.5 font-inter text-sm text-subtle">
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar size={14} aria-hidden="true" />
+                {event.date}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin size={14} aria-hidden="true" />
+                {event.place}
+              </span>
+            </p>
+            <p className="mb-5 font-inter leading-relaxed text-body">{event.summary}</p>
+            <div className="flex flex-wrap gap-3">
+              {event.links.map(link =>
+                link.url.startsWith('/') ? (
+                  <Link key={link.url} to={link.url} className={linkClass}>
+                    {link.label}
+                  </Link>
+                ) : (
+                  <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    {link.label}
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                )
+              )}
+            </div>
+          </div>
+
+          {/* Photos keep their own shape, so any number of them fits. */}
+          <div>
+            <ul className="columns-2 gap-3 md:columns-3">
+              {(showAll ? event.photos : event.photos.slice(0, FIRST_PHOTOS)).map((photo, index) => {
+                const size = imageDimensions[photo.src];
+                return (
+                  <li key={photo.src} className="mb-3 break-inside-avoid">
+                    <button
+                      type="button"
+                      onClick={e => {
+                        opener.current = e.currentTarget;
+                        setOpen({ event, index });
+                      }}
+                      aria-label={`Open photo: ${photo.caption}`}
+                      className="group block w-full overflow-hidden rounded-xl bg-surface-overlay outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={size?.w}
+                        height={size?.h}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            {event.photos.length > FIRST_PHOTOS && (
+              <div className="mt-4 text-center">
+                <button type="button" onClick={() => setShowAll(v => !v)} aria-expanded={showAll} className={linkClass}>
+                  {showAll ? 'Show fewer photos' : `Show all ${event.photos.length} photos`}
+                </button>
+              </div>
+            )}
+          </div>
+        </motion.article>
       </div>
 
       {open && (
@@ -223,7 +286,7 @@ const Events = () => {
           onIndex={index => setOpen({ event: open.event, index })}
           onClose={() => {
             setOpen(null);
-            requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }));
+            setTimeout(() => opener.current?.focus({ preventScroll: true }));
           }}
         />
       )}

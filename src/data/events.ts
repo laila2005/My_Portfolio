@@ -3,12 +3,13 @@
  *
  * To add one: put the photos in public/ as WebP, add their sizes to
  * src/data/image-dimensions.json, and add an entry here (newest first). The
- * first photo is shown large, so make it the strongest one.
+ * first photo is the cover printed on the event's pass, so use a group photo.
  *
  * The honesty contract in projects.ts applies here too: every result must match
  * what the organiser wrote. For AI Summit 2026, "Top 20" comes from the
  * organiser's email about the final round, and "Top 25" from the printed
- * certificate. Keep both as written.
+ * certificate. Keep both as written. The 9th place in the final on 29 December
+ * 2026 is Laila's own report; it carried no prize, so never call it a win.
  */
 export type EventPhoto = {
   src: string;
@@ -23,6 +24,8 @@ export type EventEntry = {
   name: string;
   date: string;
   place: string;
+  /** Printed on the pass, under the event name. */
+  team: string;
   /** The result, as the organiser worded it. */
   result: string;
   summary: string;
@@ -37,14 +40,26 @@ export const events: EventEntry[] = [
     name: 'AI Hackathon, AI Summit 2026',
     date: 'December 2026',
     place: 'Arab Open University, Egypt',
-    result: 'Top 20 finalist',
+    team: 'Team Wanted Fel Kheir',
+    result: '9th place',
     summary:
-      'My team, Wanted Fel Kheir from El Sewedy University of Technology, was selected as one of the Top 20 teams for the final round. We entered the AI-driven game development track with Heroes of Egypt, a kind-hearted open-world game set in Cairo during Ramadan, where you can speak or type to the characters in Egyptian Arabic and they answer.',
+      'My team, Wanted Fel Kheir from El Sewedy University of Technology, was selected as one of the Top 20 teams for the final round and finished in 9th place. We entered the AI-driven game development track with Heroes of Egypt, a kind-hearted open-world game set in Cairo during Ramadan, where you can speak or type to the characters in Egyptian Arabic and they answer.',
     links: [
       { label: 'See the game and trailer', url: '/projects/heroes-of-egypt' },
       { label: 'Heroes of Egypt on GitHub', url: 'https://github.com/laila2005/Heroes-of-Egypt' },
     ],
     photos: [
+      {
+        src: '/ai-summit-2026-final-team.webp',
+        alt: 'The five members of team Wanted Fel Kheir around their Heroes of Egypt banner, T1-05, ElSewedy University of Technology',
+        caption: 'All five of us with our Heroes of Egypt banner',
+        focus: '50% 40%',
+      },
+      {
+        src: '/ai-summit-2026-final-demo.webp',
+        alt: 'Four team members at their stand behind a laptop running Heroes of Egypt and a screen listing its 13 missions',
+        caption: 'At our stand, with the game running and its 13 missions on screen',
+      },
       {
         src: '/ai-summit-2026-stage.webp',
         alt: 'Team Wanted Fel Kheir on stage receiving a certificate at AI Summit 2026, in front of a screen of university logos',
@@ -52,10 +67,40 @@ export const events: EventEntry[] = [
         focus: '52% 50%',
       },
       {
+        src: '/ai-summit-2026-final-hall-selfie.webp',
+        alt: 'Selfie of the five teammates sitting in a row in the conference hall',
+        caption: 'Team selfie in the hall',
+      },
+      {
+        src: '/ai-summit-2026-final-laila-wall.webp',
+        alt: 'Laila in a white blazer in front of the AI Summit 2026 wall of university logos',
+        caption: 'At the AI Summit 2026 wall',
+      },
+      {
+        src: '/ai-summit-2026-final-banner.webp',
+        alt: 'Heroes of Egypt roll-up banner: Zain and Nour by the Nile, with the Cairo Tower and a hot-air balloon behind them',
+        caption: 'Our banner for Heroes of Egypt',
+      },
+      {
+        src: '/ai-summit-2026-final-stand.webp',
+        alt: 'Six people behind the T1-05 stand, with the Heroes of Egypt banner behind them',
+        caption: 'Behind our stand, T1-05',
+      },
+      {
         src: '/ai-summit-2026-certificate-photo.webp',
         alt: 'Laila holding a certificate next to the AI Summit 2026 Track 1 banner',
         caption: 'With my certificate at the Track 1 banner: AI-Driven Game Development & Immersive Interactive Experiences',
         focus: '10% 45%',
+      },
+      {
+        src: '/ai-summit-2026-final-wall-group.webp',
+        alt: 'Eight people in front of the AI Summit 2026 wall',
+        caption: 'Group photo at the AI Summit 2026 wall',
+      },
+      {
+        src: '/ai-summit-2026-final-lobby-group.webp',
+        alt: 'Nine people in a marble lobby with a tall lit tree',
+        caption: 'Group photo in the lobby',
       },
       {
         src: '/ai-summit-2026-team.webp',
@@ -65,15 +110,9 @@ export const events: EventEntry[] = [
       },
       {
         src: '/ai-summit-2026-selfie.webp',
-        alt: 'Selfie of the four teammates seated in the auditorium',
+        alt: 'Selfie of four teammates seated in the auditorium',
         caption: 'Team selfie in the auditorium',
         focus: '60% 48%',
-      },
-      {
-        src: '/heroes-of-egypt/cover-khan-el-khalili.webp',
-        alt: 'Heroes of Egypt: Zain and Nour walk between spice and glass shops under coloured lanterns at night',
-        caption: 'Our game, Heroes of Egypt: Zain and Nour in Khan el-Khalili',
-        focus: '48% 50%',
       },
       {
         src: '/ai-summit-2026-badges.webp',
@@ -93,6 +132,12 @@ export const events: EventEntry[] = [
         focus: '50% 42%',
       },
       {
+        src: '/heroes-of-egypt/cover-khan-el-khalili.webp',
+        alt: 'Heroes of Egypt: Zain and Nour walk between spice and glass shops under coloured lanterns at night',
+        caption: 'Our game, Heroes of Egypt: Zain and Nour in Khan el-Khalili',
+        focus: '48% 50%',
+      },
+      {
         src: '/ai-summit-2026-certificate.webp',
         alt: 'Certificate of Achievement presented to Laila Mohamed Fikry, Wanted Fel Kheir Team, for qualifying among the Top 25 teams in the AI Hackathon at AI Summit 2026',
         caption: 'Certificate of Achievement, for qualifying among the Top 25 teams',
@@ -104,6 +149,7 @@ export const events: EventEntry[] = [
     name: 'NASA Space Apps Challenge 2026',
     date: '14–15 November 2026',
     place: 'Cairo, Egypt',
+    team: 'Team AstroSpark',
     result: 'Galactic Problem Solver',
     summary:
       'Two days on site with team AstroSpark, building FlameLens: a dashboard that checks a cabin atmosphere against NASA’s microgravity fire experiments, and says plainly when there is no evidence.',
