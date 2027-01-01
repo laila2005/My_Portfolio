@@ -127,7 +127,63 @@ export const credentials: Credential[] = [
   },
 ];
 
+/**
+ * Results and recognition, strongest first. `result` is the large word shown
+ * beside each one, so keep it short.
+ */
+export type Award = {
+  result: string;
+  title: string;
+  detail: string;
+  period: string;
+  /** Project page on this site, without the leading /projects/. */
+  project?: string;
+  /** Certificate file in /public. */
+  certificate?: string;
+};
+
+export const awards: Award[] = [
+  {
+    result: '3rd',
+    title: 'Agents at Work Hackathon',
+    detail: 'Entered solo with TalentScout AI, a CV-screening agent named Lili.',
+    period: 'Nov 2026',
+    project: 'talentscout-ai-lili',
+  },
+  {
+    result: '9th',
+    title: 'AI Hackathon, AI Summit 2026',
+    detail:
+      'Led team Wanted Fel Kheir to 9th place in the final of the Arab Open University hackathon with our game Heroes of Egypt, after being selected as one of the Top 20 teams for the final round. The certificate recognises qualifying among the Top 25 teams.',
+    period: 'Dec 2026',
+    project: 'heroes-of-egypt',
+    certificate: '/ai-summit-2026-certificate.webp',
+  },
+  {
+    result: 'Best Squad',
+    title: 'Banque Misr Data Governance Program',
+    detail: 'Awarded after a board-style executive presentation and technical Q&A before senior banking leadership.',
+    period: 'Aug 2026',
+  },
+  {
+    result: 'Galactic Problem Solver',
+    title: 'NASA Space Apps Challenge 2026',
+    detail:
+      'Certificate for outstanding participation, awarded to team AstroSpark for FlameLens, a dashboard that checks cabin atmospheres against NASA microgravity fire experiments.',
+    period: 'Nov 2026',
+    project: 'flamelens',
+    certificate: '/nasa-space-apps-2026-certificate.webp',
+  },
+];
+
 export const certifications: Credential[] = [
+  {
+    kind: 'certification',
+    title: 'ALX Africa Software Engineering',
+    detail: 'Full-stack development, systems programming in C, and DevOps fundamentals.',
+    period: 'Oct 2023 – Jul 2025',
+    credential: 'https://savanna.alxafrica.com/certificates/59enB3JY6M',
+  },
   {
     kind: 'certification',
     title: 'Green Digital Certificate',
@@ -135,28 +191,5 @@ export const certifications: Credential[] = [
     period: '2025',
     // The issuer's verifier URL no longer resolves, so the local PDF is the proof.
     localProof: '/green%20digital%20certificate.pdf',
-  },
-  {
-    kind: 'certification',
-    title: '9th Place — AI Hackathon, AI Summit 2026',
-    detail:
-      'Led team Wanted Fel Kheir to 9th place in the final of the Arab Open University hackathon with our game Heroes of Egypt, after being selected as one of the Top 20 teams for the final round. The certificate recognises qualifying among the Top 25 teams.',
-    period: 'Dec 2026',
-    localProof: '/ai-summit-2026-certificate.webp',
-  },
-  {
-    kind: 'certification',
-    title: 'Galactic Problem Solver — NASA Space Apps Challenge',
-    detail:
-      'Certificate for outstanding participation in the 2026 NASA International Space Apps Challenge (14–15 November 2026), awarded to team AstroSpark for FlameLens, a dashboard that checks cabin atmospheres against NASA microgravity fire experiments.',
-    period: 'Nov 2026',
-    localProof: '/nasa-space-apps-2026-certificate.webp',
-  },
-  {
-    kind: 'certification',
-    title: '3rd Place — Agents at Work Hackathon',
-    detail:
-      'Placed third at the Agents at Work virtual hackathon, entering solo with TalentScout AI, a CV-screening agent named Lili.',
-    period: 'Hackathon',
   },
 ];

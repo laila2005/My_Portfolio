@@ -4,7 +4,7 @@ import { m as motion } from 'framer-motion';
 
 /**
  * Recognition strip shown straight under the hero. Every entry is stated
- * elsewhere on the site (Experience, the project pages, Certifications), so this
+ * elsewhere on the site (Experience, Awards, the project pages), so this
  * is a summary of them, never a new claim.
  */
 const items = [
@@ -18,7 +18,7 @@ const items = [
     icon: Gamepad2,
     label: '9th Place',
     detail: 'AI Summit 2026 hackathon',
-    href: '#events',
+    href: '#awards',
   },
   {
     icon: Trophy,
@@ -36,7 +36,7 @@ const items = [
     icon: Medal,
     label: 'Best Squad',
     detail: 'Banque Misr program',
-    href: '#experience',
+    href: '#awards',
   },
 ];
 

@@ -16,6 +16,9 @@ const navItems = [
 
 const sectionIds = navItems.map(item => item.href.replace('#', ''));
 
+/** Sections without a menu entry of their own, and the entry each belongs to. */
+const menuEntryFor: Record<string, string> = { testimonials: 'projects', awards: 'experience' };
+
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -47,27 +50,37 @@ const Navigation = () => {
     });
   };
 
-  // Scroll-spy via IntersectionObserver. The old version read offsetTop for all
-  // six sections on every scroll event — and Lenis fires one per animation frame.
+  // Scroll-spy via IntersectionObserver. Only #home exists on first render: the
+  // other sections load afterwards, so keep looking until each one is observed.
   useEffect(() => {
-    const sections = sectionIds
-      .map(id => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
     const observer = new IntersectionObserver(
       entries => {
-        const visible = entries
-          .filter(entry => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
+        const current = entries.find(entry => entry.isIntersecting);
+        if (current) setActive(menuEntryFor[current.target.id] ?? current.target.id);
       },
-      // Bias the viewport upward so a section counts as active once it reaches
-      // the upper third, which is where a reader's attention actually is.
-      { rootMargin: '-20% 0px -60% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] }
+      // A thin line a third of the way down the screen, so only one section at a
+      // time can be the current one, scrolling in either direction.
+      { rootMargin: '-33% 0px -66% 0px' }
     );
 
-    sections.forEach(section => observer.observe(section));
-    return () => observer.disconnect();
+    const missing = new Set([...sectionIds, ...Object.keys(menuEntryFor)]);
+    const observeNew = () => {
+      missing.forEach(id => {
+        const section = document.getElementById(id);
+        if (!section) return;
+        observer.observe(section);
+        missing.delete(id);
+      });
+      if (missing.size === 0) arrivals.disconnect();
+    };
+    const arrivals = new MutationObserver(observeNew);
+    arrivals.observe(document.body, { childList: true, subtree: true });
+    observeNew();
+
+    return () => {
+      arrivals.disconnect();
+      observer.disconnect();
+    };
   }, []);
 
   // Separate, cheap signal for the nav's own background state.

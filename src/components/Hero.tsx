@@ -54,9 +54,9 @@ const Hero = () => {
             </span>
 
             <p className="font-outfit text-base sm:text-lg lg:text-xl text-body max-w-xl leading-relaxed tracking-wide">
-              Building enterprise systems that run at <span className="font-bold text-primary">national scale</span>.{' '}
-              <br className="hidden sm:block" />
-              From <span className="font-bold text-primary">IoT backends</span> to <span className="font-bold text-primary">AI pipelines</span>.
+              Co-founder of <span className="font-bold text-primary">LM Smart Solutions</span>. I build{' '}
+              <span className="font-bold text-primary whitespace-nowrap">LM-MS</span>, a monitoring platform for power sites that runs at{' '}
+              <span className="font-bold text-primary whitespace-nowrap">national scale</span>.
             </p>
           </div>
 
@@ -220,7 +220,7 @@ const Hero = () => {
                     // installations (the LM-MS measurement set is one deployment).
                     '> console.log("Hello, World");\n\nHello, World\n\n// my first line of code,\n// written in elementary school.',
                     '> Resolving metrics...\n\n[OK] 300+ sites across client deployments\n[OK] 45s median fault to SMS dispatch\n[OK] 68% F1 crash detection (unseen data)\n\nSystem ready.',
-                    '> Loading architecture...\n\n- Next.js / React (Frontend)\n- FastAPI / Node.js (Backend)\n- PostgreSQL / Redis (Data)\n- AI/ML Pipelines (Python)\n\nAll services operational.',
+                    '> Loading architecture...\n\n- React / Next.js (Frontend)\n- ASP.NET / FastAPI / Node.js (Backend)\n- SQL Server / Supabase (Data)\n- AI/ML Pipelines (Python)\n\nAll services operational.',
                   ]}
                   loop={0}
                   cursor

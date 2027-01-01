@@ -23,7 +23,7 @@ const stages: Stage[] = [
     stage: 'The spark',
     when: 'Elementary school',
     title: 'First line of code',
-    body: 'Taught myself JavaScript: console.log("Hello, World"), before I had even heard of Scratch. It was not a school subject.',
+    body: 'Taught myself JavaScript, on my own, outside school.',
   },
   {
     icon: 'caterpillar',
@@ -44,8 +44,8 @@ const stages: Stage[] = [
     icon: 'butterfly',
     stage: 'Taking flight',
     when: 'Nov 2025 – now',
-    title: 'Building, and being recognised',
-    body: 'Co-founder of LM Smart Solutions, building LM-MS and LM Reservations. Best Squad at the Banque Misr Data Governance program, Galactic Problem Solver at NASA Space Apps 2026, 9th place at the AI Summit 2026 hackathon, and 3rd place, solo, at the Agents at Work hackathon. Expected graduation 2027.',
+    title: 'Co-founder',
+    body: 'Co-founder of LM Smart Solutions, building LM-MS and LM Reservations while I study. Expected graduation 2027.',
   },
 ];
 

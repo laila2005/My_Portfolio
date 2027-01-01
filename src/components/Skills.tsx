@@ -232,19 +232,17 @@ const Skills = () => {
           <motion.div
             variants={itemVariants}
             whileHover={{ y: -5 }}
-            className="md:col-span-2 md:row-span-2 rounded-[2rem] p-8 sm:p-10 shadow-2xl relative group overflow-hidden bg-gray-900 text-white border border-gray-800 flex flex-col justify-between"
+            className="md:col-span-2 rounded-[2rem] p-8 shadow-2xl relative group overflow-hidden bg-gray-900 text-white border border-gray-800 flex flex-col justify-between"
           >
             <div className="absolute top-0 right-0 p-32 bg-purple-500/20 blur-[100px] rounded-full group-hover:bg-purple-500/30 transition-colors duration-700 pointer-events-none" />
 
             <div className="relative z-10">
-              <div className="mb-6 inline-flex p-4 rounded-2xl bg-white/10 backdrop-blur-md shadow-inner ring-1 ring-white/20">
-                <Layers className="text-purple-300" size={36} />
+              <div className="mb-4 inline-flex p-3 rounded-xl bg-white/10 backdrop-blur-md ring-1 ring-white/20">
+                <Layers className="text-purple-300" size={24} />
               </div>
-              <h3 className="font-poppins font-bold text-3xl mb-4 leading-tight">
-                Full-Stack SaaS<br />Architecture
-              </h3>
-              <p className="font-inter text-gray-300 mb-8 max-w-md text-sm sm:text-base leading-relaxed">
-                Expertise in building scalable, multi-tenant Software-as-a-Service solutions. From database schema design and secure authentication to dynamic, highly responsive frontend dashboards.
+              <h3 className="font-poppins font-bold text-2xl mb-2">Web & Mobile Apps</h3>
+              <p className="font-inter text-gray-300 mb-6 max-w-md text-sm leading-relaxed">
+                What I build products with, from LM-MS and Zagel to RiseList.
               </p>
             </div>
 
@@ -255,7 +253,7 @@ const Skills = () => {
           <motion.div
             variants={itemVariants}
             whileHover={{ y: -5 }}
-            className="md:col-span-2 md:row-span-1 rounded-[2rem] p-8 shadow-xl relative group overflow-hidden bg-gradient-to-br from-purple-600 to-indigo-700 text-white flex flex-col justify-between"
+            className="md:col-span-2 rounded-[2rem] p-8 shadow-xl relative group overflow-hidden bg-gradient-to-br from-purple-600 to-indigo-700 text-white flex flex-col justify-between"
           >
             <div className="absolute inset-0 bg-noise opacity-20 mix-blend-overlay pointer-events-none" />
 
@@ -263,7 +261,7 @@ const Skills = () => {
               <div>
                 <h3 className="font-poppins font-bold text-2xl mb-2">Backend & Databases</h3>
                 <p className="font-inter text-indigo-50 text-sm max-w-xs">
-                  Robust data processing, complex queries, and optimized API development.
+                  APIs and the data behind them, from SQL Server in LM-MS to a Neo4j graph at Banque Misr.
                 </p>
               </div>
               <div className="inline-flex p-3 rounded-2xl bg-white/20 backdrop-blur-md ring-1 ring-white/30 hidden sm:flex">
@@ -278,15 +276,15 @@ const Skills = () => {
           <motion.div
             variants={itemVariants}
             whileHover={{ y: -5 }}
-            className="md:col-span-1 md:row-span-1 rounded-[2rem] p-8 shadow-lg relative group overflow-hidden bg-surface border border-subtle flex flex-col justify-between"
+            className="md:col-span-2 rounded-[2rem] p-8 shadow-lg relative group overflow-hidden bg-surface border border-subtle flex flex-col justify-between"
           >
-            <div className="mb-4 inline-flex p-3 rounded-xl bg-indigo-500/10 text-indigo-500">
+            <div className="mb-4 inline-flex w-fit p-3 rounded-xl bg-indigo-500/10 text-indigo-500">
               <Terminal size={24} />
             </div>
             <div>
               <h3 className="font-poppins font-bold text-xl mb-2 text-heading">Systems & AI</h3>
-              <p className="font-inter text-subtle text-xs mb-6">
-                Low-level programming, AI models, and computer vision.
+              <p className="font-inter text-body text-sm mb-6">
+                A 3D maze engine in C, crash-detection models, and AI agents.
               </p>
             </div>
             <SkillChips id="skills-systems" skills={GROUPS.systems} tone="indigo" />
@@ -296,15 +294,15 @@ const Skills = () => {
           <motion.div
             variants={itemVariants}
             whileHover={{ y: -5 }}
-            className="md:col-span-1 md:row-span-1 rounded-[2rem] p-8 shadow-lg relative group overflow-hidden bg-pink-500/5 border border-pink-500/15 flex flex-col justify-between"
+            className="md:col-span-2 rounded-[2rem] p-8 shadow-lg relative group overflow-hidden bg-pink-500/5 border border-pink-500/15 flex flex-col justify-between"
           >
-            <div className="mb-4 inline-flex p-3 rounded-xl bg-pink-500/10 text-pink-500">
+            <div className="mb-4 inline-flex w-fit p-3 rounded-xl bg-pink-500/10 text-pink-500">
               <Cloud size={24} />
             </div>
             <div>
               <h3 className="font-poppins font-bold text-xl mb-2 text-heading">Cloud & DevOps</h3>
-              <p className="font-inter text-subtle text-xs mb-6">
-                Deploying and scaling applications with modern infrastructure.
+              <p className="font-inter text-body text-sm mb-6">
+                How my projects are built, shipped, and kept online.
               </p>
             </div>
             <SkillChips id="skills-cloud" skills={GROUPS.cloud} tone="pink" />

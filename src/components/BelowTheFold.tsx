@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import Projects from '@/components/Projects';
 import Experience from '@/components/Experience';
+import Awards from '@/components/Awards';
 import Events from '@/components/Events';
 import About from '@/components/About';
 import Skills from '@/components/Skills';
@@ -36,6 +37,8 @@ export const Sections = () => {
       <Testimonials />
       <ButterflyDivider />
       <Experience />
+      <ButterflyDivider />
+      <Awards />
       <ButterflyDivider />
       <Events />
       <ButterflyDivider />

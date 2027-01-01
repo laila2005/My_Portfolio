@@ -1,21 +1,8 @@
-import { Shield, ExternalLink, FileText } from 'lucide-react';
 import { m as motion } from 'framer-motion';
-import { certifications as certData } from '@/data/experience';
 import JourneyTimeline from './JourneyTimeline';
 import InkUnderline from './InkUnderline';
 
-const certificationIcon = <Shield className="text-emerald-500" size={24} />;
-
 const About = () => {
-  const certifications = certData.map(cert => ({
-    icon: certificationIcon,
-    title: cert.title,
-    description: cert.detail,
-    year: cert.period,
-    credential: cert.credential,
-    localProof: cert.localProof,
-  }));
-
   return (
     <section id="about" className="py-24 bg-surface transition-colors duration-500">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -36,7 +23,7 @@ const About = () => {
             transition={{ delay: 0.1 }}
             className="font-inter text-lg text-body max-w-3xl mx-auto leading-relaxed"
           >
-            A software engineer specializing in scalable backend architectures, full-stack systems, and robust web applications.
+            From a console.log in elementary school to co-founding a software company.
           </motion.p>
         </div>
 
@@ -63,11 +50,7 @@ const About = () => {
               </p>
 
               <p className="text-base leading-relaxed">
-                I started a university degree in AI in 2023 at the Egyptian Russian University. In 2025 I transferred to El Sewedy University of Technology (Polytechnic of Egypt) to study software development, the field I was most drawn to. I learn by doing, and I wanted to be somewhere I could build.
-              </p>
-
-              <p className="text-base leading-relaxed">
-                What drives me is making real systems that work and help people. ALX Africa gave me the full-stack and C foundations, and since then I have built things like a C 3D engine, a real-time messaging platform, and LM-MS, the monitoring product I help build as co-founder of LM Smart Solutions.
+                In 2025 I changed universities, because I learn by doing and I wanted to be somewhere I could build. What drives me is making real systems that work and help people.
               </p>
             </div>
 
@@ -139,49 +122,6 @@ const About = () => {
               </div>
             </div>
 
-            {/* Certifications Section */}
-            <div className="mt-12">
-              <h4 className="font-poppins font-bold text-xl mb-6 text-heading tracking-tight">
-                Certifications
-              </h4>
-              <div className="space-y-4">
-                {certifications.map((cert, index) => (
-                  <div key={index} className="border border-emerald-500/20 shadow-sm bg-emerald-500/5 hover:border-emerald-500/40 transition-colors rounded-2xl p-5">
-                    <div className="flex items-start gap-4">
-                      <div className="p-3 bg-emerald-500/10 rounded-xl">
-                        {cert.icon}
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex justify-between items-start mb-1">
-                          <h5 className="font-poppins font-bold text-heading text-base">
-                            {cert.title}
-                          </h5>
-                          <span className="text-[10px] uppercase font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                            {cert.year}
-                          </span>
-                        </div>
-                        <p className="text-body font-inter text-sm mb-3">
-                          {cert.description}
-                        </p>
-                        {/* The issuer's online verifier for this certificate no
-                            longer resolves, so link the certificate itself. */}
-                        {(cert.credential || cert.localProof) && (
-                          <a
-                            href={cert.credential ?? cert.localProof}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-emerald-500 hover:text-emerald-400 font-bold transition-colors w-fit bg-emerald-500/10 px-3 py-1.5 rounded-lg border border-emerald-500/20"
-                          >
-                            {cert.credential ? <ExternalLink size={14} /> : <FileText size={14} />}
-                            {cert.credential ? 'Verify Credential' : 'View Certificate'}
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
           </motion.div>
 
           {/* The path, told as a metamorphosis */}

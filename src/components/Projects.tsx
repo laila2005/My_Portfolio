@@ -77,7 +77,7 @@ const Projects = () => {
 
   const { projects } = useProjects();
 
-  // Featured projects lead; the rest sit behind "See More Projects".
+  // Featured projects lead; the rest sit behind the "See all" button.
   const featured = projects.filter(p => p.featured);
   const ordered = [...featured, ...projects.filter(p => !p.featured)];
 
@@ -101,7 +101,7 @@ const Projects = () => {
   const displayedProjects = showAll ? filteredProjects : collapsedProjects;
 
   // Collapse back to the first page whenever the filter changes, so the
-  // "See More Projects" button always reflects the current result set.
+  // "See all" button always reflects the current result set.
   useEffect(() => {
     setShowAll(false);
   }, [activeCategory]);
@@ -129,7 +129,7 @@ const Projects = () => {
             transition={{ delay: 0.1 }}
             className="font-inter text-lg text-body max-w-2xl mx-auto mb-10"
           >
-            A selection of production-grade applications, robust backend architectures, and core system engineering experiments.
+            Products, hackathon entries, and systems projects. Open one to see how it was built.
           </motion.p>
 
           {/* Grouped filters. One row of lenses instead of 39 raw tech tags —
@@ -181,7 +181,6 @@ const Projects = () => {
           <AnimatePresence mode="popLayout">
             {displayedProjects.map((project, index) => {
               const isHero = index === 0;
-              const isTall = index === 2;
 
               const bentoClasses = [
                 "md:col-span-2 lg:col-span-6", // 0
@@ -209,7 +208,7 @@ const Projects = () => {
                 className={`group flex flex-col ${isHero ? 'lg:flex-row' : ''} bg-white/60 dark:bg-[#1c1b28]/40 bg-gradient-to-br from-white/80 to-white/40 dark:from-white/10 dark:to-white/5 backdrop-blur-xl border border-white/60 dark:border-purple-500/20 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-xl hover:shadow-[0_20px_50px_rgb(0,0,0,0.12)] dark:hover:shadow-2xl dark:hover:shadow-purple-500/20 hover:-translate-y-2 rounded-[2rem] overflow-hidden transition-all duration-500 cursor-pointer focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 ${spanClass}`}
                 /* Mouse convenience only: a plain div, not a control, so the card
                    is never announced as a button containing other buttons. The
-                   keyboard/screen-reader path is the real "Explore Architecture"
+                   keyboard/screen-reader path is the real "See the project"
                    link below, which goes to the same place. */
                 onClick={() => navigate(`/projects/${project.slug}`)}
               >
@@ -220,12 +219,14 @@ const Projects = () => {
                     contain={project.imageFit === 'contain'}
                     bg={project.imageBg}
                     alt={project.title}
-                    className={isHero ? 'h-64 sm:h-80 lg:h-full min-h-[300px] sm:min-h-[400px]' : isTall ? 'h-72 lg:h-80' : 'h-56 lg:h-64'}
+                    className={isHero ? 'h-64 sm:h-80 lg:h-full min-h-[300px] sm:min-h-[400px]' : 'h-56 lg:h-64'}
                   />
                   <div className="absolute top-4 left-4 flex flex-col gap-2 z-30">
+                    {project.featured && (
                     <span className="bg-white/95 dark:bg-[#1c1b28]/90 backdrop-blur-md text-gray-900 dark:text-white border border-gray-200 dark:border-purple-500/30 px-3 py-1.5 rounded-full text-[10px] sm:text-xs font-bold shadow-md tracking-wider uppercase">
                       Featured
                     </span>
+                    )}
                     {project.status && (
                       <span className="bg-indigo-600/95 backdrop-blur-md text-white border border-indigo-400/30 px-3 py-1.5 rounded-full text-[10px] font-bold shadow-md tracking-wider uppercase">
                         {project.status}
@@ -239,13 +240,13 @@ const Projects = () => {
                     {project.title}
                   </h3>
                   <p className={`text-gray-600 dark:text-gray-300 font-inter mb-8 leading-relaxed flex-1 ${isHero ? 'text-base sm:text-lg lg:text-xl' : 'text-sm md:text-base'}`}>
-                    {project.description}
+                    {project.tagline || project.description}
                   </p>
 
                   <div className="space-y-4 mt-auto">
                     <div>
                       <div className="flex flex-wrap gap-2">
-                        {project.tech.map((lang, i) => (
+                        {project.tech.slice(0, 5).map((lang, i) => (
                           <span key={i} className="text-[10px] sm:text-xs font-bold text-primary bg-primary/10 px-3 py-1.5 rounded-lg border border-primary/20">
                             {lang}
                           </span>
@@ -257,14 +258,13 @@ const Projects = () => {
                   <div className="flex items-center justify-between mt-6 pt-6 border-t border-white/10 dark:border-purple-500/10">
                     {/* The card's real control: a genuine anchor, so Tab reaches
                         it and Enter activates it for free, and it names the
-                        project for screen readers. Stays visually subtle until
-                        hover or focus. */}
+                        project for screen readers. */}
                     <Link
                       to={`/projects/${project.slug}`}
-                      aria-label={`Explore Architecture: ${project.title}`}
-                      className="flex items-center gap-1.5 text-xs font-bold rounded-lg text-primary/0 group-hover:text-primary focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 outline-none transition-all duration-300"
+                      aria-label={`See the project: ${project.title}`}
+                      className="flex items-center gap-1.5 text-xs font-bold rounded-lg text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 outline-none transition-all duration-300"
                     >
-                      <span>Explore Architecture</span>
+                      <span>See the project</span>
                       <ArrowRight size={14} className="transform group-hover:translate-x-1 transition-transform duration-300" />
                     </Link>
 
@@ -307,7 +307,7 @@ const Projects = () => {
               onClick={() => setShowAll(!showAll)}
               className="bg-surface border border-subtle hover:bg-surface-overlay text-heading font-bold rounded-full px-8 py-6 shadow-xl hover:shadow-2xl transition-all duration-300"
             >
-              {showAll ? 'View Less' : 'See More Projects'}
+              {showAll ? 'Show fewer projects' : `See all ${filteredProjects.length} projects`}
             </Button>
           </motion.div>
         )}
